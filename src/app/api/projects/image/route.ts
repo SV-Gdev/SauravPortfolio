@@ -6,7 +6,7 @@ export async function POST(request: Request) {
   try {
     const formData = await request.formData();
     const file = formData.get('file') as File | null;
-    const projectId = (formData.get('projectId') as string) || 'shooter';
+    const projectId = (formData.get('projectId') as string) || 'knuckle2';
 
     if (!file) {
       return NextResponse.json({ error: 'No image file provided' }, { status: 400 });

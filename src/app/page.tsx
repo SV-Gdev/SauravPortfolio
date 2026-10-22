@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Navbar from '@/components/portfolio/Navbar';
 import Hero from '@/components/portfolio/Hero';
-import FeaturedProject from '@/components/portfolio/FeaturedProject';
 import ProjectsSection from '@/components/portfolio/ProjectsSection';
 import GameplayVideosSection from '@/components/portfolio/GameplayVideosSection';
 import ResearchSection from '@/components/portfolio/ResearchSection';
@@ -22,7 +21,6 @@ export default function Home() {
       <Navbar onOpenAdmin={() => setAdminOpen(true)} />
       <main className="flex-1 relative z-10">
         <Hero />
-        <FeaturedProject />
         <ProjectsSection />
         <GameplayVideosSection />
         <ResearchSection />

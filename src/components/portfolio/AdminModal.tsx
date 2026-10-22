@@ -5,7 +5,6 @@ import { useProjectStore } from '@/hooks/useProjectStore';
 import { useVideoStore } from '@/hooks/useVideoStore';
 
 const projectOptions = [
-  { value: 'shooter', label: 'Shooter Game (Flagship)' },
   { value: 'knuckle2', label: 'Knuckle2 (Group Project)' },
   { value: 'mario', label: 'Mario Recreation' },
   { value: 'orion', label: 'Orion Healthcare Backend' },
@@ -20,14 +19,14 @@ export default function AdminModal({ isOpen, onClose }: { isOpen: boolean; onClo
   const modalRef = useRef<HTMLDivElement>(null);
 
   // Cover Image Upload State
-  const [selectedImageProject, setSelectedImageProject] = useState('shooter');
+  const [selectedImageProject, setSelectedImageProject] = useState('knuckle2');
   const [selectedImageFile, setSelectedImageFile] = useState<File | null>(null);
   const [isImageUploading, setIsImageUploading] = useState(false);
   const [imageMessage, setImageMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   // Video Upload State
   const [videoTitle, setVideoTitle] = useState('');
-  const [selectedVideoProject, setSelectedVideoProject] = useState('Shooter Game');
+  const [selectedVideoProject, setSelectedVideoProject] = useState('Knuckle2');
   const [videoDescription, setVideoDescription] = useState('');
   const [videoSourceType, setVideoSourceType] = useState<'file' | 'url'>('file');
   const [selectedVideoFile, setSelectedVideoFile] = useState<File | null>(null);
@@ -315,7 +314,7 @@ export default function AdminModal({ isOpen, onClose }: { isOpen: boolean; onClo
                     type="text"
                     value={videoTitle}
                     onChange={(e) => setVideoTitle(e.target.value)}
-                    placeholder="e.g. Shooter Game AI Combat Walkthrough"
+                    placeholder="e.g. Knuckle2 Combat Gameplay Walkthrough"
                     className="w-full px-5 py-3.5 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-xl text-[var(--text-primary)] text-sm focus:outline-none focus:border-[var(--accent-primary)] font-medium"
                   />
                 </div>
@@ -330,7 +329,6 @@ export default function AdminModal({ isOpen, onClose }: { isOpen: boolean; onClo
                       onChange={(e) => setSelectedVideoProject(e.target.value)}
                       className="w-full px-5 py-3.5 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-xl text-[var(--text-primary)] text-sm focus:outline-none focus:border-[var(--accent-primary)] font-medium"
                     >
-                      <option value="Shooter Game">Shooter Game</option>
                       <option value="Knuckle2">Knuckle2</option>
                       <option value="Mario Recreation">Mario Recreation</option>
                       <option value="Orion Backend">Orion Backend</option>

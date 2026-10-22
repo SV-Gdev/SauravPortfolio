@@ -963,7 +963,6 @@
             <div class="logo">SV.dev</div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
-                <li><a href="#featured-project">Featured</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#research">Research</a></li>
                 <li><a href="#about">About</a></li>
@@ -996,93 +995,6 @@
                 <a href="#projects" class="btn-primary">View My Projects</a>
                 <a href="#contact" class="btn-secondary">Get In Touch</a>
             </div>
-        </div>
-    </section>
-
-    <!-- Featured Project -->
-    <section id="featured-project">
-        <div class="featured-header">
-            <span class="featured-icon">🎮</span>
-            <div>
-                <div class="featured-label">Flagship Project</div>
-                <h2 class="featured-title">Shooter Game — Third-Person Action Experience</h2>
-            </div>
-        </div>
-
-        <p class="featured-description">
-            A fully-featured third-person action shooter showcasing advanced game development skills. 
-            This project demonstrates expertise in enemy AI programming, inventory management systems, 
-            and persistent save/load functionality — all built from the ground up in Unity.
-        </p>
-
-        <div class="features-grid">
-            <div class="feature-item">
-                <strong>🎯 Intelligent Enemy AI</strong>
-                Pathfinding, combat behavior trees, and dynamic difficulty scaling
-            </div>
-            <div class="feature-item">
-                <strong>📦 Inventory System</strong>
-                Complete item management with stacking, usage, and persistence
-            </div>
-            <div class="feature-item">
-                <strong>💾 Save/Load System</strong>
-                Persistent player progress with JSON serialization
-            </div>
-            <div class="feature-item">
-                <strong>🔫 Combat Mechanics</strong>
-                Weapon switching, ammo management, and hit detection
-            </div>
-            <div class="feature-item">
-                <strong>🎥 Camera System</strong>
-                Smooth third-person camera with collision and zoom
-            </div>
-            <div class="feature-item">
-                <strong>🎮 Player Controller</strong>
-                Responsive movement, jumping, and interaction systems
-            </div>
-        </div>
-
-        <!-- Gameplay Videos Container (Admin can add multiple videos here) -->
-        <div class="video-container">
-            <h4 style="color: var(--accent-primary); margin-bottom: 1rem;">📺 Gameplay Showcase</h4>
-            <div style="background: rgba(0,0,0,0.5); padding: 4rem; border-radius: 8px; text-align: center; color: var(--text-secondary);">
-                <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">🎬 Gameplay videos will appear here</p>
-                <p style="font-size: 0.9rem;">Upload videos via admin panel to showcase this project</p>
-            </div>
-            <div class="video-description">
-                <strong>Video Description:</strong> Admin-uploaded gameplay footage demonstrating core mechanics, 
-                enemy AI behavior, inventory system, and combat flow. Each video includes detailed captions 
-                explaining showcased features.
-            </div>
-        </div>
-
-        <!-- Game Build Player (WebGL embed or download fallback) -->
-        <div class="game-build-container">
-            <h4 style="color: var(--accent-primary); margin-bottom: 1rem;">🕹️ Play In Browser</h4>
-            <iframe class="build-player" src="about:blank" title="Game Build Player"></iframe>
-            <p style="color: var(--text-secondary); text-align: center; margin-top: 1rem; font-size: 0.9rem;">
-                WebGL build will load here • Upload build via admin panel
-            </p>
-        </div>
-
-        <div class="project-meta">
-            <div class="meta-item">
-                <span class="meta-label">Technology:</span>
-                <span class="meta-value">Unity • C#</span>
-            </div>
-            <div class="meta-item">
-                <span class="meta-label">Repository:</span>
-                <a href="https://github.com/mitthubadmash/Final-Assignment" class="meta-value" style="color: var(--accent-primary);">GitHub →</a>
-            </div>
-            <div class="meta-item">
-                <span class="meta-label">Category:</span>
-                <span class="meta-value">Action Shooter</span>
-            </div>
-        </div>
-
-        <div class="cta-buttons" style="margin-top: 2rem;">
-            <a href="#" class="btn-primary">▶ Play Demo</a>
-            <a href="https://github.com/mitthubadmash/Final-Assignment" class="btn-secondary">View Source Code</a>
         </div>
     </section>
 
@@ -1431,7 +1343,6 @@
                             <label for="videoProject">Select Project</label>
                             <select id="videoProject">
                                 <option value="">Choose a project...</option>
-                                <option value="shooter">Shooter Game (Flagship)</option>
                                 <option value="knuckle2">Knuckle2 (Group Project)</option>
                                 <option value="mario">Mario Recreation</option>
                             </select>
@@ -1471,7 +1382,6 @@
                             <label for="buildProject">Select Project</label>
                             <select id="buildProject">
                                 <option value="">Choose a project...</option>
-                                <option value="shooter">Shooter Game (Flagship)</option>
                                 <option value="knuckle2">Knuckle2 (Group Project)</option>
                                 <option value="mario">Mario Recreation</option>
                             </select>
@@ -1511,8 +1421,7 @@
                     <div class="form-group">
                         <label for="featuredProject">Featured Project</label>
                         <select id="featuredProject">
-                            <option value="shooter" selected>Shooter Game</option>
-                            <option value="knuckle2">Knuckle2</option>
+                            <option value="knuckle2" selected>Knuckle2</option>
                             <option value="mario">Mario Recreation</option>
                         </select>
                     </div>

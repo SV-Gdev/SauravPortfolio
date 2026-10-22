@@ -6,8 +6,10 @@ import Card3DEffect from '@/components/portfolio/Card3DEffect';
 
 export default function FeaturedProject() {
   const { getProjectImage } = useProjectStore();
-  const shooterProject = projects.find((p) => p.id === 'shooter') || projects[0];
-  const coverImage = getProjectImage(shooterProject);
+  const featuredProject = projects[0];
+  const coverImage = featuredProject ? getProjectImage(featuredProject) : '';
+
+  if (!featuredProject) return null;
 
   return (
     <section
@@ -18,19 +20,16 @@ export default function FeaturedProject() {
         <span className="text-4xl">🎮</span>
         <div>
           <div className="text-[0.9rem] text-[var(--accent-primary)] font-semibold uppercase tracking-widest">
-            Flagship Project
+            {featuredProject.category}
           </div>
           <h2 className="text-[2.5rem] sm:text-[2.8rem] font-extrabold leading-tight bg-gradient-to-br from-[var(--accent-primary)] to-[var(--accent-secondary)] bg-clip-text text-transparent">
-            Shooter Game — Third-Person Action Experience
+            {featuredProject.title}
           </h2>
         </div>
       </div>
 
       <p className="text-[1.15rem] text-[var(--text-secondary)] mb-10 max-w-[800px] leading-[1.8]">
-        A fully-featured third-person action shooter showcasing advanced game development
-        skills. This project demonstrates expertise in enemy AI programming, inventory
-        management systems, and persistent save/load functionality — all built from the ground
-        up in Unity.
+        {featuredProject.description}
       </p>
 
       {/* Editable Project Cover Image with 3D Tilt Effect */}
@@ -41,7 +40,7 @@ export default function FeaturedProject() {
           </div>
           <img
             src={coverImage}
-            alt="Shooter Game Cover"
+            alt={`${featuredProject.title} Cover`}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         </div>

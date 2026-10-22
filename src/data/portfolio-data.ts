@@ -36,17 +36,6 @@ export const featuredProjectMeta = [
 
 export const projects: Project[] = [
   {
-    id: "shooter",
-    title: "Shooter Game",
-    category: "Flagship Project",
-    description:
-      "A fully-featured third-person action shooter showcasing advanced game development skills. This project demonstrates expertise in enemy AI programming, inventory management systems, and persistent save/load functionality \u2014 all built from the ground up in Unity.",
-    techTags: ["Unity", "C#", "AI Programming", "Game Systems"],
-    image: "/images/download.jpg",
-    roleBadge: "Solo Developer",
-    githubUrl: "https://github.com/SV-Gdev",
-  },
-  {
     id: "knuckle2",
     title: "Knuckle2",
     category: "Group Project",
@@ -89,7 +78,7 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    icon: "\uD83C\uDFAE",
+    icon: "🎮",
     title: "Game Development",
     skills: [
       "Unity Engine (Advanced)",
@@ -103,7 +92,7 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    icon: "\uD83D\uDCBB",
+    icon: "💻",
     title: "Software Engineering",
     skills: [
       "Python (Proficient)",
@@ -113,7 +102,7 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    icon: "\uD83D\uDD27",
+    icon: "🔧",
     title: "Tools & Workflow",
     skills: [
       "Agile/Scrum Methodology",
@@ -135,21 +124,21 @@ export interface ContactInfo {
 
 export const contactInfo: ContactInfo[] = [
   {
-    icon: "\uD83D\uDCBC",
+    icon: "💼",
     title: "GitHub",
     description: "Check out my code repositories, ongoing projects, and contributions",
     linkText: "https://github.com/SV-Gdev",
     href: "https://github.com/SV-Gdev",
   },
   {
-    icon: "\uD83D\uDD17",
+    icon: "🔗",
     title: "LinkedIn",
     description: "Professional network, career updates, and recommendations",
     linkText: "linkedin.com/in/saurav-sharma-569097429",
     href: "https://www.linkedin.com/in/saurav-sharma-569097429",
   },
   {
-    icon: "\uD83D\uDCE7",
+    icon: "📧",
     title: "Email",
     description: "Direct contact for collaborations, job inquiries, and project discussions",
     linkText: "[your.email@example.com]",
@@ -158,7 +147,6 @@ export const contactInfo: ContactInfo[] = [
 
 export const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Featured", href: "#featured-project" },
   { label: "Projects", href: "#projects" },
   { label: "Videos", href: "#videos" },
   { label: "Research", href: "#research" },

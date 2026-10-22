@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     const contentType = request.headers.get('content-type') || '';
     let videoUrl = '';
     let title = '';
-    let project = 'Shooter Game';
+    let project = 'Knuckle2';
     let description = '';
     let isLocal = false;
 
@@ -53,7 +53,7 @@ export async function POST(request: Request) {
       const formData = await request.formData();
       const file = formData.get('file') as File | null;
       title = (formData.get('title') as string) || 'Gameplay Video';
-      project = (formData.get('project') as string) || 'Shooter Game';
+      project = (formData.get('project') as string) || 'Knuckle2';
       description = (formData.get('description') as string) || '';
       const urlInput = (formData.get('videoUrl') as string) || '';
 
@@ -85,7 +85,7 @@ export async function POST(request: Request) {
     } else {
       const body = await request.json();
       title = body.title || 'Gameplay Video';
-      project = body.project || 'Shooter Game';
+      project = body.project || 'Knuckle2';
       description = body.description || '';
       videoUrl = body.videoUrl || '';
 
