@@ -68,21 +68,6 @@ export default function AboutSection() {
           ))}
         </div>
       </div>
-
-      {/* Resume Download */}
-      <div className="mt-12 py-10 bg-[var(--bg-card)] border-2 border-dashed border-[var(--border-color)] rounded-2xl text-center">
-        <h3 className="text-[1.5rem] font-bold mb-4">📥 Download Full Resume</h3>
-        <p className="text-[var(--text-secondary)] mb-6">
-          Complete resume with detailed project descriptions, education history, achievements, and
-          contact information
-        </p>
-        <a
-          href="#"
-          className="px-10 py-4 bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] text-white no-underline rounded-xl font-semibold text-base transition-all duration-300 shadow-[0_4px_20px_rgba(0,212,255,0.3)] border-none cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,212,255,0.4)]"
-        >
-          Download PDF Resume
-        </a>
-      </div>
     </section>
   );
 }

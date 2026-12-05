@@ -73,7 +73,7 @@ async function measureGifDurationMs(url: string): Promise<number | null> {
   }
 }
 
-function isDriveUrl(src: string): boolean {
+function isDrivePreviewUrl(src: string): boolean {
   return src.includes('drive.google.com');
 }
 
@@ -83,7 +83,7 @@ function getDrivePreviewUrl(src: string): string {
 }
 
 function isDirectVideoSrc(item: ProjectMediaItem): boolean {
-  if (isDriveUrl(item.src)) return false;
+  if (isDrivePreviewUrl(item.src)) return false;
   return (
     item.type === 'video' ||
     /\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(item.src)
@@ -91,7 +91,7 @@ function isDirectVideoSrc(item: ProjectMediaItem): boolean {
 }
 
 function isVideoEntry(item: ProjectMediaItem): boolean {
-  return item.type === 'video' || isDriveUrl(item.src) || isDirectVideoSrc(item);
+  return item.type === 'video' || isDrivePreviewUrl(item.src) || isDirectVideoSrc(item);
 }
 
 function isGifSrc(item: ProjectMediaItem): boolean {
@@ -135,7 +135,7 @@ export default function ProjectMediaPlayer({
 
   const currentItem = playlist[activeIndex] ?? playlist[0];
   const hasMultiple = playlist.length > 1;
-  const isDrive = currentItem ? isDriveUrl(currentItem.src) : false;
+  const isDrive = currentItem ? isDrivePreviewUrl(currentItem.src) : false;
   const isDirectVideo = currentItem ? isDirectVideoSrc(currentItem) : false;
 
   // Front photo shows for 3s, then switches to clip 1.

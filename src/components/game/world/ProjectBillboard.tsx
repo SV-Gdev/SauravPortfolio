@@ -24,7 +24,8 @@ function BillboardImageScreen({
           (item) =>
             item.type !== 'gif' &&
             !/\.gif(\?.*)?$/i.test(item.src) &&
-            !item.src.includes('drive.google.com')
+            !item.src.includes('drive.google.com') &&
+            !item.src.includes('drive.usercontent.google.com')
         )
       : [{ type: 'image', src: imageUrl }];
 
