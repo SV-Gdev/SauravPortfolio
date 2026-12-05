@@ -1,47 +1,56 @@
 <div align="center">
 
-# 🎮 Saurav Sharma — AAA Game Developer 3D Portfolio
+# 🎮 Saurav Sharma — Synthwave Arcade 3D Portfolio
 
 [![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel&logoColor=white)](https://saurav-portfolio-psi-green.vercel.app/)
-[![Three.js](https://img.shields.io/badge/Three.js-WebGL-00D4FF?logo=three.js&logoColor=white)](https://threejs.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-R3F%20WebGL-00E5FF?logo=three.js&logoColor=white)](https://threejs.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 **Aspiring game developer with 1.5+ years in Unity and 7 months in Unreal Engine.**  
-Building immersive experiences through interactable 3D WebGL viewports, intelligent AI, and polished gameplay systems.
+An interactive retro arcade / synthwave 3D portfolio built with React Three Fiber, procedural Web Audio synthesis, and an accessible `/classic` fallback view.
 
-### 🌐 [Live 3D Portfolio → saurav-portfolio-psi-green.vercel.app](https://saurav-portfolio-psi-green.vercel.app/)
+### 🌐 [Live Arcade Portfolio → saurav-portfolio-psi-green.vercel.app](https://saurav-portfolio-psi-green.vercel.app/)
 
 </div>
 
 ---
 
-## 🎮 Game Project Screenshots
+## 🕹️ Game Experience & Routes
 
-| Knuckle2 — Fighting Game | Mario Recreation — Platformer |
-|:---:|:---:|
-| ![Knuckle2](public/images/knuckle2.png) | ![Mario Recreation](public/images/mario-recreation.png) |
-| Team Project · Unity · C# | Solo Project · Unity · 2D Physics |
-
+| Route | Experience |
+|---|---|
+| `/` | **Synthwave Arcade Mode** — Loading screen, keyboard/touch-navigable Main Menu, Settings (`About Me`, Sound, Graphics Quality, CRT Scanlines, Reduce Motion), Pause Menu, Quit confirm & redirect, and an auto-running 3D highway tour |
+| `/classic` | **Classic View** — Recruiter-friendly scrollable portfolio with 3D Hero Asset Inspector, Projects, Gameplay Videos, IEEE Research Publication, About Me, and Contact sections |
+| `/admin` | **Owner Studio** — Direct admin dashboard route (hidden from public navigation) for managing cover images and gameplay videos |
 
 ---
 
-## ✨ 3D Interactive & Key Features
+## 🎮 Featured Projects & Achievements
+
+| Knuckle2 — Fighting Game | Mario Recreation — Platformer | Orion Healthcare Backend |
+|:---:|:---:|:---:|
+| ![Knuckle2](public/images/knuckle2.png) | ![Mario Recreation](public/images/mario-recreation.png) | ![Orion Healthcare Backend](public/images/orion-health.png) |
+| Team Member · Unity · C# | Solo Developer · Unity · 2D Physics | Backend Developer · Python · SQL |
+
+- **IEEE Published Paper (IC3ET 2025):** *Real-Time Clinician Sentiment to Steer Adaptive AI in Critical Care Decisions* (`DOI: 10.1109/IC3ET64196.2025.11467552`) — featured as an interactive trophy collectible along the synthwave road with **Read on IEEE Xplore** and **Download PDF** links.
+
+---
+
+## ✨ Key Features
 
 | Feature | Description |
 |---|---|
-| 🌐 **Live Vercel Deployment** | Deployed live at [saurav-portfolio-psi-green.vercel.app](https://saurav-portfolio-psi-green.vercel.app/) |
-| 🔮 **Interactive 3D Asset Inspector** | 360° click-and-drag WebGL 3D Model Inspector (Cyber Core, Game Controller, Energy Shield, Drone Core, Cube Matrix) |
-| 💥 **Particle Shockwave Explosions** | Click 3D models to trigger interactive particle burst shockwaves with physics velocity |
-| 🔊 **Procedural Web Audio API Synth** | Real-time procedural Sci-Fi sound FX feedback for clicks, model switches, and shockwaves (Mute toggle included) |
-| 🎨 **Live Shader & Theme Customizer** | 5 Neon Color Palettes (Cyber Cyan, Neon Magenta, Matrix Green, Solar Gold, Deep Violet) + Metallic & Roughness sliders |
-| ✨ **Cursor Particle Trail & Cyber Wave** | Interactive 3D particle cursor stream and undulating cyber wave terrain across the entire background |
-| 🎴 **3D Parallax Tilt Cards** | Real-time perspective tilt (`rotateX`, `rotateY`) and dynamic specular glare light reflections on hover |
-| 🎮 **Game Projects Showcase** | Showcase of Unity & Unreal Engine projects with interactive cover imagery |
-| 🔒 **Owner Management Studio** | Password-protected admin studio for managing project builds & cover images |
-| ⚡ **Blazing Fast** | Powered by Next.js 16, React 19, and WebGL for smooth 60+ FPS performance |
+| 🌅 **3D Synthwave Highway (R3F)** | Deep purple-to-magenta sky shader, striped retro sun, scrolling neon grid road, wireframe mountains, instanced pylons/palms/stars, distance fog, and quality-scaled Bloom (`@react-three/postprocessing`) |
+| 🤖 **Procedural & GLB Robot Avatar** | Auto-runs along a `CatmullRomCurve3` spline and idles at each project & achievement checkpoint; automatically uses `/public/models/robot.glb` (`Idle`/`Run` via `AnimationMixer`) if provided |
+| 🪧 **Interactive Billboards & Collectibles** | Raycasted hover glow and tap/click inspection on project billboards, floating trophies, and the end-of-road **Contact Portal** (`Replay` / `Back to Menu`) |
+| 🪟 **Retro HUD Modals** | Framer Motion detail modals (`ESC` or Close button) displaying role badges, descriptions, tech tags, and external links while automatically pausing the run |
+| 🔊 **Procedural Web Audio Synth** | Gesture-unlocked Web Audio API menu blips, running footstep ticks, trophy collect chimes, and a procedural chiptune synthwave background loop |
+| 📱 **Touch, Controls & Accessibility** | Pointer Events with `touch-action: none` on the canvas, clamped drag-to-look, `44×44px` minimum tap targets, full keyboard menu navigation, visible focus rings, and `prefers-reduced-motion` support |
+| ⚡ **Performance Optimizations** | `next/dynamic` (`ssr: false`), DPR cap (`1.5` mobile / `2` desktop), `frameloop="never"` when tab-hidden, `frameloop="demand"` when paused/static, instanced meshes, and unmount disposal |
 
 ---
 
@@ -51,13 +60,11 @@ Building immersive experiences through interactable 3D WebGL viewports, intellig
 
 | Layer | Technologies |
 |---|---|
-| **3D & WebGL** | Three.js, WebGL, Web Audio API, Canvas |
+| **3D & WebGL** | Three.js, React Three Fiber v9, Drei v10, Postprocessing, Web Audio API |
 | **Framework** | Next.js 16 (App Router), React 19, TypeScript 5.9 |
-| **Styling** | Tailwind CSS 4, Framer Motion, Vanilla CSS Design Tokens |
-| **Database** | Prisma ORM, SQLite |
-| **State Management** | Zustand, TanStack Query |
-| **Deployment** | Vercel |
-| **CI/CD** | GitHub Actions & Vercel Auto-Deploy |
+| **Styling & Motion** | Tailwind CSS 4, Framer Motion, `Orbitron` & `Press Start 2P` (`next/font`) |
+| **State & Data** | Zustand, single-source `src/data/portfolio.ts`, Prisma ORM + SQLite |
+| **Deployment** | Vercel & GitHub Actions |
 
 </div>
 
@@ -92,38 +99,37 @@ DATABASE_URL="file:./dev.db"
 ADMIN_PASSWORD="admin"
 ```
 
-### 4. Initialize the database
+### 4. Customize portfolio links & optional 3D robot model
+
+- Update `TODO` placeholders (real email, resume PDF link, and exact project repo URLs) in `src/data/portfolio.ts`.
+- *(Optional)* Drop a rigged `.glb` model with `Idle` and `Run` animations at `public/models/robot.glb` to replace the procedural robot.
+
+### 5. Initialize the database & start dev server
 
 ```bash
 npx prisma generate
-```
-
-### 5. Start the development server
-
-```bash
 npm run dev
 ```
 
-> 🌐 Open [http://localhost:3000](http://localhost:3000) in your browser.
+> 🌐 Open [http://localhost:3000](http://localhost:3000) for Arcade Mode or [http://localhost:3000/classic](http://localhost:3000/classic) for Classic View.
 
 ---
 
 ## 🌐 Deployment (Vercel)
 
-This project is deployed live on **Vercel**:
-
-👉 **Live 3D Portfolio URL**: [https://saurav-portfolio-psi-green.vercel.app/](https://saurav-portfolio-psi-green.vercel.app/)
+Deployed live on **Vercel**: [https://saurav-portfolio-psi-green.vercel.app/](https://saurav-portfolio-psi-green.vercel.app/)
 
 ---
 
 ## 🤝 Contact & Socials
 
-- **Live Site**: [saurav-portfolio-psi-green.vercel.app](https://saurav-portfolio-psi-green.vercel.app/)
-- **GitHub**: [https://github.com/SV-Gdev](https://github.com/SV-Gdev)
+- **Live Site:** [saurav-portfolio-psi-green.vercel.app](https://saurav-portfolio-psi-green.vercel.app/)
+- **GitHub:** [https://github.com/SV-Gdev](https://github.com/SV-Gdev)
+- **LinkedIn:** [linkedin.com/in/saurav-sharma-569097429](https://www.linkedin.com/in/saurav-sharma-569097429)
 
 <div align="center">
 
 **Designed & built by Saurav Sharma 🎮**  
-*Unity · Unreal Engine · C# · C++ · 3D Modeling · Three.js*
+*Unity · Unreal Engine · C# · C++ · Three.js · React Three Fiber*
 
 </div>
