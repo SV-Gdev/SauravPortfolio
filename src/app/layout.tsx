@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Orbitron, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
@@ -15,10 +15,22 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+const orbitron = Orbitron({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "700", "800", "900"],
+});
+
+const pressStart2P = Press_Start_2P({
+  variable: "--font-arcade",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
 export const metadata: Metadata = {
   title: "Saurav Sharma | Game Developer Portfolio",
   description:
-    "Aspiring game developer with 1.5+ years of experience in Unity and 7 months in Unreal Engine. Building immersive experiences through interactable UI, intelligent AI, and polished gameplay systems.",
+    "Aspiring game developer with 1.5+ years of experience in Unity and 7 months in Unreal Engine. Explore Saurav Sharma's interactive synthwave arcade portfolio or Classic View.",
   keywords: [
     "game developer",
     "Unity",
@@ -38,7 +50,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}
+        className={`${inter.variable} ${jetbrainsMono.variable} ${orbitron.variable} ${pressStart2P.variable} antialiased bg-background text-foreground`}
       >
         {children}
         <Toaster />

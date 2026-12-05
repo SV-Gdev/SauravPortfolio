@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { navLinks } from '@/data/portfolio-data';
 
-export default function Navbar({ onOpenAdmin }: { onOpenAdmin: () => void }) {
+export default function Navbar({ onOpenAdmin: _onOpenAdmin }: { onOpenAdmin?: () => void }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -43,12 +44,12 @@ export default function Navbar({ onOpenAdmin }: { onOpenAdmin: () => void }) {
           ))}
         </ul>
 
-        <button
-          onClick={onOpenAdmin}
-          className="px-3 py-2 bg-transparent border border-[var(--border-color)] text-[var(--text-secondary)] rounded-md cursor-pointer text-sm transition-colors duration-300 font-mono hover:border-[var(--accent-secondary)] hover:text-[var(--accent-secondary)]"
+        <Link
+          href="/"
+          className="px-4 py-2 min-h-[44px] inline-flex items-center bg-transparent border border-[var(--border-color)] text-[var(--accent-primary)] rounded-md text-xs font-mono font-semibold transition-colors duration-300 hover:border-[var(--accent-primary)] hover:bg-[rgba(0,212,255,0.08)]"
         >
-          ⚙ ADMIN
-        </button>
+          ARCADE MODE
+        </Link>
       </div>
     </nav>
   );
