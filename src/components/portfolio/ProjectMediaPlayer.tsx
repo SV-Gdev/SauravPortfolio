@@ -187,8 +187,16 @@ export default function ProjectMediaPlayer({
           loop={playlist.length <= 2}
           muted
           playsInline
+          controls={false}
+          disableRemotePlayback
+          onVolumeChange={(e) => {
+            if (!e.currentTarget.muted || e.currentTarget.volume !== 0) {
+              e.currentTarget.muted = true;
+              e.currentTarget.volume = 0;
+            }
+          }}
           onEnded={handleVideoEnded}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover pointer-events-none"
         />
       ) : (
         <img
