@@ -23,6 +23,7 @@ import {
 } from '@/data/portfolio';
 import { arcadeAudio } from '@/lib/audio';
 import { useGameStore } from '@/store/gameStore';
+import ProjectMediaPlayer from '@/components/portfolio/ProjectMediaPlayer';
 
 export default function DetailModal() {
   const {
@@ -117,12 +118,12 @@ export default function DetailModal() {
               {project && (
                 <>
                   <div className="relative w-full aspect-[16/9] border border-[#ff2bd6]/60 bg-[#0b0018] overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover"
+                    <ProjectMediaPlayer
+                      fallbackImage={project.image}
+                      title={project.title}
+                      mediaGallery={project.mediaGallery}
                     />
-                    <span className="absolute top-3 left-3 px-3 py-1 bg-[#120024]/90 border border-[#ff2bd6] font-mono text-xs font-bold text-[#ffd166]">
+                    <span className="absolute top-3 right-3 z-20 px-3 py-1 bg-[#120024]/90 border border-[#ff2bd6] font-mono text-xs font-bold text-[#ffd166]">
                       {project.roleBadge}
                     </span>
                   </div>
@@ -146,6 +147,36 @@ export default function DetailModal() {
                       </span>
                     ))}
                   </div>
+
+                  {project.highlights && project.highlights.length > 0 && (
+                    <div className="border border-[#00e5ff]/35 bg-[#170030] p-4 space-y-2">
+                      <div className="font-arcade text-[10px] text-[#ffd166]">
+                        SYSTEM ARCHITECTURE &amp; FEATURES
+                      </div>
+                      <ul className="space-y-1.5 text-xs sm:text-sm text-white/85">
+                        {project.highlights.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <span className="text-[#00e5ff] font-bold shrink-0">&gt;</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {project.controls && project.controls.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {project.controls.map((ctrl) => (
+                        <div
+                          key={ctrl.key}
+                          className="border border-white/15 bg-[#120024] px-3 py-2 text-xs font-mono flex items-center justify-between gap-2"
+                        >
+                          <span className="text-[#ff2bd6] font-bold">{ctrl.key}</span>
+                          <span className="text-white/75 text-right">{ctrl.action}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                   {project.todoNote && (
                     <div className="flex items-start gap-2 border border-[#ffd166]/45 bg-[#221200]/50 px-3 py-2 text-xs font-mono text-[#ffd166]">

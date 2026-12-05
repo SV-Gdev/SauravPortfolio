@@ -4,43 +4,110 @@ import { useEffect, useRef, useState } from 'react';
 import { ThreeEvent, useFrame } from '@react-three/fiber';
 import { Text } from '@react-three/drei';
 import * as THREE from 'three';
-import { Project } from '@/data/portfolio';
+import { Project, ProjectMediaItem } from '@/data/portfolio';
 import { arcadeAudio } from '@/lib/audio';
 import { useGameStore } from '@/store/gameStore';
 
-function BillboardImageScreen({ imageUrl }: { imageUrl: string }) {
+function BillboardImageScreen({
+  imageUrl,
+  mediaGallery,
+}: {
+  imageUrl: string;
+  mediaGallery?: ProjectMediaItem[];
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
+
+  const items: ProjectMediaItem[] =
+    mediaGallery && mediaGallery.length > 0
+      ? mediaGallery.filter(
+          (item) =>
+            item.type !== 'gif' &&
+            !/\.gif(\?.*)?$/i.test(item.src) &&
+            !item.src.includes('drive.google.com')
+        )
+      : [{ type: 'image', src: imageUrl }];
+
+  const safeItems =
+    items.length > 0 ? items : [{ type: 'image' as const, src: imageUrl }];
+
+  const currentItem = safeItems[activeIndex] ?? safeItems[0];
+
+  useEffect(() => {
+    if (safeItems.length <= 1) return;
+    const isVid =
+      currentItem.type === 'video' ||
+      /\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(currentItem.src);
+    if (isVid) return; // Video onEnded advances
+
+    const delay = activeIndex === 0 ? 3000 : currentItem.durationMs ?? 4500;
+    const timer = window.setTimeout(() => {
+      setActiveIndex((prev) =>
+        safeItems.length > 2 && prev >= safeItems.length - 1 ? 1 : (prev + 1) % safeItems.length
+      );
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, currentItem, safeItems.length]);
 
   useEffect(() => {
     let active = true;
     let loadedTexture: THREE.Texture | null = null;
-    const loader = new THREE.TextureLoader();
+    let videoEl: HTMLVideoElement | null = null;
 
-    loader.load(
-      imageUrl,
-      (tex) => {
-        if (!active) {
-          tex.dispose();
-          return;
-        }
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.needsUpdate = true;
-        loadedTexture = tex;
-        setTexture(tex);
-      },
-      undefined,
-      () => {
-        // Fallback solid dark panel if image fails
-      }
-    );
+    const isVid =
+      currentItem.type === 'video' ||
+      /\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(currentItem.src);
+
+    if (isVid) {
+      videoEl = document.createElement('video');
+      videoEl.src = currentItem.src;
+      videoEl.muted = true;
+      videoEl.loop = safeItems.length <= 2;
+      videoEl.playsInline = true;
+      videoEl.autoplay = true;
+      videoEl.crossOrigin = 'anonymous';
+      videoEl.onended = () => {
+        if (!active || safeItems.length <= 2) return;
+        setActiveIndex((prev) =>
+          prev >= safeItems.length - 1 ? 1 : prev + 1
+        );
+      };
+      void videoEl.play().catch(() => {});
+      const vidTex = new THREE.VideoTexture(videoEl);
+      vidTex.colorSpace = THREE.SRGBColorSpace;
+      loadedTexture = vidTex;
+      setTexture(vidTex);
+    } else {
+      const loader = new THREE.TextureLoader();
+      loader.load(
+        currentItem.src,
+        (tex) => {
+          if (!active) {
+            tex.dispose();
+            return;
+          }
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.needsUpdate = true;
+          loadedTexture = tex;
+          setTexture(tex);
+        },
+        undefined,
+        () => {}
+      );
+    }
 
     return () => {
       active = false;
+      if (videoEl) {
+        videoEl.pause();
+        videoEl.src = '';
+      }
       if (loadedTexture) {
         loadedTexture.dispose();
       }
     };
-  }, [imageUrl]);
+  }, [currentItem.src, currentItem.type, safeItems.length]);
 
   return (
     <mesh position={[0, 0.22, 0.14]}>
@@ -156,8 +223,11 @@ export default function ProjectBillboard({
           />
         </mesh>
 
-        {/* Project Cover Image */}
-        <BillboardImageScreen imageUrl={project.image} />
+        {/* Project Cover / Auto-switching Demo Media */}
+        <BillboardImageScreen
+          imageUrl={project.image}
+          mediaGallery={project.mediaGallery}
+        />
 
         {/* Always-visible label (no hover-only info) */}
         <Text

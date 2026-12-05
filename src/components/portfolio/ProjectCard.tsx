@@ -3,6 +3,7 @@
 import type { Project } from '@/data/portfolio-data';
 import { useProjectStore } from '@/hooks/useProjectStore';
 import Card3DEffect from '@/components/portfolio/Card3DEffect';
+import ProjectMediaPlayer from '@/components/portfolio/ProjectMediaPlayer';
 
 export default function ProjectCard({ project }: { project: Project }) {
   const { getProjectImage } = useProjectStore();
@@ -13,15 +14,14 @@ export default function ProjectCard({ project }: { project: Project }) {
       <article className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl overflow-hidden shadow-[var(--shadow-card)] hover:border-[var(--accent-primary)] hover:shadow-[var(--shadow-glow),var(--shadow-card)] h-full flex flex-col justify-between">
         {/* Media Header */}
         <div className="relative w-full aspect-[16/9] overflow-hidden bg-[var(--bg-secondary)] border-b border-[var(--border-color)]">
-          <span className="absolute top-4 left-4 px-4 py-1.5 bg-[rgba(139,92,246,0.9)] backdrop-blur-[10px] rounded-lg text-xs font-semibold text-white z-20 shadow-lg">
+          <span className="absolute top-4 right-4 px-4 py-1.5 bg-[rgba(139,92,246,0.9)] backdrop-blur-[10px] rounded-lg text-xs font-semibold text-white z-20 shadow-lg">
             {project.roleBadge}
           </span>
 
-          <img
-            src={coverImage}
-            alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-            loading="lazy"
+          <ProjectMediaPlayer
+            fallbackImage={coverImage}
+            title={project.title}
+            mediaGallery={project.mediaGallery}
           />
         </div>
 
@@ -37,6 +37,14 @@ export default function ProjectCard({ project }: { project: Project }) {
             <p className="text-[var(--text-secondary)] text-[1.05rem] leading-[1.8] mb-6">
               {project.description}
             </p>
+
+            {project.highlights && project.highlights.length > 0 && (
+              <ul className="mb-6 space-y-2 text-sm text-[var(--text-secondary)] border-l-2 border-[var(--accent-primary)] pl-4">
+                {project.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            )}
 
             <div className="flex flex-wrap gap-2.5 mb-8">
               {project.techTags.map((tag) => (

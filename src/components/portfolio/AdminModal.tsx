@@ -6,8 +6,9 @@ import { useVideoStore } from '@/hooks/useVideoStore';
 
 const projectOptions = [
   { value: 'knuckle2', label: 'Knuckle2 (Group Project)' },
-  { value: 'mario', label: 'Mario Recreation' },
-  { value: 'orion', label: 'Orion Healthcare Backend' },
+  { value: 'pixel-adventure', label: 'PIXEL ADVENTURE' },
+  { value: 'wind-physics', label: 'Unity Wind Physics Simulation' },
+  { value: 'training-simulator', label: 'Training Simulator' },
   { value: 'general', label: 'General Gameplay Showcase' },
 ];
 
@@ -330,8 +331,9 @@ export default function AdminModal({ isOpen, onClose }: { isOpen: boolean; onClo
                       className="w-full px-5 py-3.5 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-xl text-[var(--text-primary)] text-sm focus:outline-none focus:border-[var(--accent-primary)] font-medium"
                     >
                       <option value="Knuckle2">Knuckle2</option>
-                      <option value="Mario Recreation">Mario Recreation</option>
-                      <option value="Orion Backend">Orion Backend</option>
+                      <option value="PIXEL ADVENTURE">PIXEL ADVENTURE</option>
+                      <option value="Unity Wind Physics Simulation">Unity Wind Physics Simulation</option>
+                      <option value="Training Simulator">Training Simulator</option>
                       <option value="Gameplay Showcase">General Gameplay</option>
                     </select>
                   </div>

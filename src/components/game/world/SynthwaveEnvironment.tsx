@@ -170,7 +170,7 @@ export default function SynthwaveEnvironment({
     for (let i = 0; i < count; i++) {
       positions[i * 3] = ((Math.sin(i * 91.7) * 43758.5) % 1) * 14;
       positions[i * 3 + 1] = 0.6 + Math.abs((Math.cos(i * 31.3) * 12345.6) % 1) * 6;
-      positions[i * 3 + 2] = -Math.abs((Math.sin(i * 19.1) * 98765.4) % 1) * 175;
+      positions[i * 3 + 2] = -Math.abs((Math.sin(i * 19.1) * 98765.4) % 1) * 205;
     }
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     return geo;
@@ -185,9 +185,9 @@ export default function SynthwaveEnvironment({
   }, [mountainGeo, dustGeo]);
 
   // Populate instanced meshes (pylons, palms, center dashes, stars)
-  const pylonCount = 44;
-  const palmCount = 32;
-  const dashCount = 46;
+  const pylonCount = 50;
+  const palmCount = 36;
+  const dashCount = 52;
   const starCount = quality === 'low' ? 90 : quality === 'medium' ? 180 : 300;
 
   useEffect(() => {
@@ -315,8 +315,8 @@ export default function SynthwaveEnvironment({
       )}
 
       {/* Infinite Neon Grid Floor + Road */}
-      <mesh position={[0, 0, -90]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[280, 320, 1, 1]} />
+      <mesh position={[0, 0, -110]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[280, 360, 1, 1]} />
         <shaderMaterial
           ref={gridMatRef}
           vertexShader={GRID_VERTEX}
@@ -332,7 +332,7 @@ export default function SynthwaveEnvironment({
       </instancedMesh>
 
       {/* Silhouette Mountains (solid dark + magenta wireframe) */}
-      <group position={[0, 0, -95]}>
+      <group position={[0, 0, -115]}>
         <mesh geometry={mountainGeo}>
           <meshBasicMaterial color="#090016" />
         </mesh>

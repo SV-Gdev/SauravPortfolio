@@ -1,3 +1,11 @@
+export interface ProjectMediaItem {
+  type: 'image' | 'gif' | 'video';
+  src: string;
+  alt?: string;
+  /** Display duration in ms (defaults to 3000ms for front photo, or parsed GIF duration for .gif) */
+  durationMs?: number;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -9,6 +17,9 @@ export interface Project {
   githubUrl?: string;
   docsUrl?: string;
   todoNote?: string;
+  highlights?: string[];
+  controls?: { key: string; action: string }[];
+  mediaGallery?: ProjectMediaItem[];
   meta?: { label: string; value: string }[];
   roadZ?: number;
   side?: 'left' | 'right';
@@ -109,34 +120,132 @@ export const projects: Project[] = [
     roleBadge: 'Team Member',
     githubUrl: EXTERNAL_LINKS.github,
     todoNote: 'TODO: Replace profile GitHub URL with exact Knuckle2 repository URL.',
+    mediaGallery: [
+      {
+        type: 'image',
+        src: '/images/knuckle2.png',
+        alt: 'Knuckle2 cover preview',
+        durationMs: 3000,
+      },
+      {
+        type: 'video',
+        src: 'https://drive.google.com/file/d/13DPxKavUKmax9G2DGJ-193y2LDZ1LUzh/preview',
+        alt: 'Knuckle2 gameplay video 1',
+        durationMs: 72500,
+      },
+      {
+        type: 'video',
+        src: 'https://drive.google.com/file/d/1gQVN3IBTy8SBgpykvJl2_q2m3Bq-F84D/preview',
+        alt: 'Knuckle2 gameplay video 2',
+        durationMs: 74500,
+      },
+    ],
     roadZ: -32,
     side: 'left',
   },
   {
-    id: 'mario',
-    title: 'Mario Recreation',
+    id: 'pixel-adventure',
+    title: 'PIXEL ADVENTURE',
     category: 'Solo Recreation',
     description:
-      'A faithful recreation of classic Mario gameplay mechanics built as a learning exercise. Implemented precise platforming physics, level design principles, and enemy behavior patterns from scratch.',
+      'A faithful recreation of classic 2D platformer gameplay mechanics built as a learning exercise. Implemented precise platforming physics, level design principles, and enemy behavior patterns from scratch.',
     techTags: ['Unity', 'C#', '2D Physics', 'Level Design'],
     image: '/images/mario-recreation.png',
     roleBadge: 'Solo Developer',
-    todoNote: 'TODO: Add exact GitHub repository URL for Mario Recreation.',
+    todoNote: 'TODO: Add exact GitHub repository URL for PIXEL ADVENTURE.',
+    mediaGallery: [
+      {
+        type: 'image',
+        src: '/images/mario-recreation.png',
+        alt: 'PIXEL ADVENTURE cover preview',
+        durationMs: 3000,
+      },
+      {
+        type: 'video',
+        src: 'https://drive.google.com/file/d/1poqD4GW3iY_aUdHKyD-iX_cxNbwJmBf8/preview',
+        alt: 'PIXEL ADVENTURE gameplay video',
+        durationMs: 56000,
+      },
+    ],
     roadZ: -76,
     side: 'right',
   },
   {
-    id: 'orion',
-    title: 'Orion Healthcare Backend',
-    category: 'Backend Project',
+    id: 'wind-physics',
+    title: 'Unity Wind Physics Simulation',
+    category: 'Unity URP Simulation',
     description:
-      'Engineering coursework project focused on healthcare backend software development. Built robust data management systems for medical applications, implementing secure database architecture and RESTful API endpoints for healthcare data handling.',
-    techTags: ['Python', 'SQL', 'Backend Architecture', 'Database Design'],
-    image: '/images/orion-health.png',
-    roleBadge: 'Backend Developer',
-    githubUrl: 'https://github.com/AARAV-git/orion-backend',
-    todoNote: 'TODO: Add live documentation URL if hosted.',
+      'An atmospheric, physically integrated environmental wind simulation built for Unity utilizing the Universal Render Pipeline (URP). Features a unified WindZone + WindControlPanel architecture coordinating GPU Shader Graph vertex displacement (branches & motion-vector bark), canopy leaf particle drift with 150m culling, PhysX 3D rigid-body wind forces, weather-driven audio ambiance, and 6-DOF spectator camera turbulence.',
+    techTags: ['Unity URP', 'Shader Graph', 'C#', 'PhysX 3D', 'Particle Systems'],
+    image: '/images/wind-physics-front.jpg',
+    roleBadge: 'Solo Developer',
+    githubUrl: 'https://github.com/SV-Gdev/Wind-Physics-Simulation',
+    highlights: [
+      'Master WindControlPanel (F2) with Calm, Breeze, Windy & Storm presets and 8-point compass bearing',
+      'Pre-hashed Shader.PropertyToID bindings + frame-rate-independent exponential smoothing (1 - e^-dt/tau)',
+      'Shader Graph Wind.shadergraph: branch displacement + object-space motion vectors to prevent bark stretching',
+      'TreeLeafSpawner & LeafWindDrift: pine canopy emitters capped at 40 particles with 0.5s throttled 150m culling',
+      'WindAffectedObject PhysX ForceMode.Force + 6-DOF FreeFlyCamera with Perlin turbulence & downwind drift',
+    ],
+    controls: [
+      { key: 'F2', action: 'Toggle Wind Control Panel' },
+      { key: 'WASD + RMB', action: 'Spectator free-fly & look' },
+      { key: 'Shift / Ctrl', action: '3x Sprint / 0.25x Precision speed' },
+      { key: 'Scroll Wheel', action: 'Adjust flight speed (1-300 m/s)' },
+    ],
+    /**
+     * Media sequence: displays front photo for 3s, then automatically plays video/GIF clips in order.
+     * Add additional .mp4 or .gif items below and each plays automatically when the previous one finishes.
+     */
+    mediaGallery: [
+      {
+        type: 'image',
+        src: '/images/wind-physics-front.jpg',
+        alt: 'Unity Wind Control Panel and URP terrain overview',
+        durationMs: 3000,
+      },
+      {
+        type: 'video',
+        src: 'https://drive.google.com/file/d/1sGRvFoDOG0PuTdAs0QOAqZUVezhdLhNq/preview',
+        alt: 'Unity Wind Physics Simulation gameplay video',
+        durationMs: 59500,
+      },
+    ],
     roadZ: -120,
+    side: 'left',
+  },
+  {
+    id: 'training-simulator',
+    title: 'Training Simulator',
+    category: 'Third-Person Shooter',
+    description:
+      'A third-person action shooter built in Unity where the protagonist must save the village by defeating waves of enemies across a series of escalating, level-gated stages—all housed within a single continuous scene.',
+    techTags: ['Unity', 'C#', 'Third-Person Shooter', 'Save/Load', 'Enemy AI'],
+    image: '/images/training-simulator.jpg',
+    roleBadge: 'Solo Developer',
+    githubUrl: 'https://github.com/SV-Gdev/TrainingSimulator',
+    highlights: [
+      'Single-scene level-gated progression (Level 1 → Level 2 → ...) clearing waves of enemies to save the village',
+      'Persistent Save/Load system preserving player progress and game state between sessions',
+      'Smooth animation blending between locomotion and ranged/explosive combat states',
+      'Gun system, throwable grenades, in-game inventory management, and enemy AI encounters',
+      'Material-based surface interactions (ice & mud) dynamically affecting player movement and traction',
+    ],
+    mediaGallery: [
+      {
+        type: 'image',
+        src: '/images/training-simulator.jpg',
+        alt: 'Training Simulator third-person action shooter cover view',
+        durationMs: 3000,
+      },
+      {
+        type: 'video',
+        src: 'https://drive.google.com/file/d/1arD2InhQHKUsjFDD9-nw_rGg5b1gFp4S/preview',
+        alt: 'Training Simulator gameplay video',
+        durationMs: 129000,
+      },
+    ],
+    roadZ: -164,
     side: 'left',
   },
 ];
@@ -259,10 +368,9 @@ export const contactInfo: ContactInfo[] = [
 export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Videos', href: '#videos' },
   { label: 'Research', href: '#research' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 
-export const ROAD_END_Z = -168;
+export const ROAD_END_Z = -192;
