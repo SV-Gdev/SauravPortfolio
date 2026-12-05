@@ -90,21 +90,14 @@ cd SauravPortfolio
 npm install --legacy-peer-deps
 ```
 
-### 3. Configure environment variables
 
-Create a `.env` file in the root directory:
 
-```env
-DATABASE_URL="file:./dev.db"
-ADMIN_PASSWORD="admin"
-```
-
-### 4. Customize portfolio links & optional 3D robot model
+### 3. Customize portfolio links & optional 3D robot model
 
 - Update `TODO` placeholders (real email, resume PDF link, and exact project repo URLs) in `src/data/portfolio.ts`.
 - *(Optional)* Drop a rigged `.glb` model with `Idle` and `Run` animations at `public/models/robot.glb` to replace the procedural robot.
 
-### 5. Initialize the database & start dev server
+### 4. Initialize the database & start dev server
 
 ```bash
 npx prisma generate
