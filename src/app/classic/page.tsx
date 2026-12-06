@@ -9,14 +9,14 @@ import AboutSection from '@/components/portfolio/AboutSection';
 import ContactSection from '@/components/portfolio/ContactSection';
 import Footer from '@/components/portfolio/Footer';
 import AdminModal from '@/components/portfolio/AdminModal';
-import ThreeBackground from '@/components/portfolio/ThreeBackground';
+import { SkyBackground } from '@/components/SkyBackground';
 
 export default function ClassicPortfolioPage() {
   const [adminOpen, setAdminOpen] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col relative bg-[var(--bg-primary)]">
-      <ThreeBackground />
+      <SkyBackground />
       <Navbar onOpenAdmin={() => setAdminOpen(true)} />
       <main className="flex-1 relative z-10">
         <Hero />

@@ -23,29 +23,31 @@ const SUN_VERTEX = /* glsl */ `
 
 const SUN_FRAGMENT = /* glsl */ `
   varying vec2 vUv;
+  uniform float uTime;
   void main() {
     vec2 centered = vUv - 0.5;
     float dist = length(centered);
     if (dist > 0.5) discard;
 
-    // Gradient from warm yellow (#ffe66d) at top to neon magenta (#ff2bd6) at bottom
-    vec3 topColor = vec3(1.0, 0.90, 0.42);
-    vec3 midColor = vec3(1.0, 0.45, 0.25);
-    vec3 botColor = vec3(1.0, 0.17, 0.84);
-    float t = clamp(vUv.y, 0.0, 1.0);
-    vec3 col = t > 0.5
-      ? mix(midColor, topColor, (t - 0.5) * 2.0)
-      : mix(botColor, midColor, t * 2.0);
+    // Realistic sun - bright yellow-white core with warm corona
+    float core = smoothstep(0.5, 0.35, dist);
+    float corona = smoothstep(0.5, 0.45, dist);
+    float outerGlow = smoothstep(0.5, 0.5, dist);
 
-    // Classic synthwave horizontal scan-cut stripes on lower half
-    if (vUv.y < 0.56) {
-      float band = fract(vUv.y * 18.0);
-      float cutWidth = mix(0.55, 0.12, vUv.y / 0.56);
-      if (band < cutWidth) discard;
-    }
+    // Pulsing glow
+    float pulse = 1.0 + 0.08 * sin(uTime * 1.5);
 
-    float edge = smoothstep(0.5, 0.47, dist);
-    gl_FragColor = vec4(col * 1.35, edge);
+    // Sun core - bright yellow-white
+    vec3 coreColor = vec3(1.0, 0.98, 0.85) * pulse;
+    // Corona - warm golden
+    vec3 coronaColor = vec3(1.0, 0.85, 0.4) * pulse;
+    // Outer glow - soft warm
+    vec3 glowColor = vec3(1.0, 0.7, 0.3) * 0.3;
+
+    vec3 col = mix(glowColor, coronaColor, corona) * (1.0 - core) + coreColor * core;
+
+    float alpha = max(core, corona * 0.7);
+    gl_FragColor = vec4(col, alpha);
   }
 `;
 
@@ -59,15 +61,35 @@ const SKY_VERTEX = /* glsl */ `
 
 const SKY_FRAGMENT = /* glsl */ `
   varying vec2 vUv;
+  uniform float uTime;
   void main() {
     float h = clamp(vUv.y, 0.0, 1.0);
-    vec3 zenith = vec3(0.07, 0.0, 0.14);
-    vec3 mid = vec3(0.21, 0.02, 0.36);
-    vec3 horizon = vec3(0.62, 0.08, 0.48);
 
-    vec3 col = h > 0.55
-      ? mix(mid, zenith, (h - 0.55) / 0.45)
-      : mix(horizon, mid, h / 0.55);
+    // Realistic deep blue sky gradient
+    vec3 zenith = vec3(0.12, 0.28, 0.55);        // Deep blue at top
+    vec3 upperMid = vec3(0.2, 0.42, 0.75);       // Rich blue
+    vec3 mid = vec3(0.32, 0.55, 0.85);           // Clear blue
+    vec3 lowerMid = vec3(0.45, 0.7, 0.92);       // Lighter blue
+    vec3 horizon = vec3(0.65, 0.82, 0.95);       // Pale blue at horizon
+
+    vec3 col;
+    if (h > 0.8) {
+      col = mix(upperMid, zenith, (h - 0.8) / 0.2);
+    } else if (h > 0.6) {
+      col = mix(mid, upperMid, (h - 0.6) / 0.2);
+    } else if (h > 0.4) {
+      col = mix(lowerMid, mid, (h - 0.4) / 0.2);
+    } else if (h > 0.2) {
+      col = mix(horizon, lowerMid, (h - 0.2) / 0.2);
+    } else {
+      col = horizon;
+    }
+
+    // Subtle atmospheric haze near horizon
+    if (h < 0.15) {
+      float haze = (1.0 - h / 0.15) * 0.15;
+      col = mix(col, vec3(0.8, 0.88, 0.95), haze);
+    }
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -84,6 +106,7 @@ const GRID_VERTEX = /* glsl */ `
 
 const GRID_FRAGMENT = /* glsl */ `
   uniform float uOffsetZ;
+  uniform float uTime;
   varying vec3 vWorldPos;
 
   void main() {
@@ -91,30 +114,171 @@ const GRID_FRAGMENT = /* glsl */ `
     float z = vWorldPos.z + uOffsetZ;
 
     // Road lane width
-    float halfRoad = 5.4;
+    float halfRoad = 5.5;
     bool onRoad = abs(x) < halfRoad;
 
-    // Infinite scrolling synthwave grid lines
-    float gridSizeX = 2.5;
-    float gridSizeZ = 3.0;
+    // Subtle road texture - not neon grid
+    float gridSizeX = 8.0;
+    float gridSizeZ = 12.0;
+
+    float animatedZ = z + uTime * 3.0;
+
     float gx = abs(fract(x / gridSizeX - 0.5) - 0.5) / fwidth(x / gridSizeX);
-    float gz = abs(fract(z / gridSizeZ - 0.5) - 0.5) / fwidth(z / gridSizeZ);
+    float gz = abs(fract(animatedZ / gridSizeZ - 0.5) - 0.5) / fwidth(animatedZ / gridSizeZ);
     float line = 1.0 - min(min(gx, gz), 1.0);
 
-    // Distance fade so horizon blends smoothly into fog
+    // Distance fade for horizon blending
     float distFade = exp(-abs(vWorldPos.z - uOffsetZ) * 0.008);
 
-    vec3 baseCol = onRoad ? vec3(0.05, 0.00, 0.12) : vec3(0.07, 0.00, 0.15);
-    vec3 gridCol = onRoad ? vec3(0.0, 0.85, 1.0) * 0.42 : vec3(1.0, 0.17, 0.84) * 0.85;
+    // Realistic asphalt road colors
+    vec3 roadBase = vec3(0.18, 0.18, 0.2);      // Dark asphalt
+    vec3 roadLine = vec3(0.45, 0.45, 0.48);     // Subtle tire marks/seams
+    vec3 offRoad = vec3(0.12, 0.15, 0.1);       // Dark ground/grass edge
+    vec3 shoulder = vec3(0.22, 0.2, 0.18);      // Road shoulder
 
-    // Bright cyan edge rails at road borders
-    float edgeRail = smoothstep(0.28, 0.04, abs(abs(x) - halfRoad));
-    vec3 railCol = vec3(0.0, 0.92, 1.0) * 1.4;
+    // Edge of road - subtle highlight
+    float edgeRail = smoothstep(0.4, 0.05, abs(abs(x) - halfRoad));
+    vec3 edgeColor = vec3(0.35, 0.33, 0.3) * 0.5;
 
-    vec3 finalCol = mix(baseCol, gridCol, line * (onRoad ? 0.45 : 0.85) * distFade);
-    finalCol = mix(finalCol, railCol, edgeRail);
+    // Center dashed line - yellowish
+    float centerLine = smoothstep(0.12, 0.0, abs(x));
+    vec3 centerCol = vec3(0.85, 0.75, 0.2) * 0.8;
+
+    vec3 finalCol = mix(offRoad, roadBase, step(abs(x), halfRoad));
+    finalCol = mix(finalCol, roadLine, line * 0.15 * distFade);
+    finalCol = mix(finalCol, edgeColor, edgeRail * distFade);
+    finalCol = mix(finalCol, centerCol, centerLine * 0.4 * distFade);
+
+    // Subtle sun reflection on road
+    if (onRoad && vWorldPos.z < uOffsetZ - 50.0) {
+      float sunReflect = smoothstep(-80.0, -120.0, vWorldPos.z - uOffsetZ) * 0.15;
+      finalCol += vec3(1.0, 0.9, 0.7) * sunReflect * distFade;
+    }
 
     gl_FragColor = vec4(finalCol, 1.0);
+  }
+`;
+
+const MOUNTAIN_VERTEX = /* glsl */ `
+  varying vec3 vWorldPos;
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    vec4 wp = modelMatrix * vec4(position, 1.0);
+    vWorldPos = wp.xyz;
+    gl_Position = projectionMatrix * viewMatrix * wp;
+  }
+`;
+
+const MOUNTAIN_FRAGMENT = /* glsl */ `
+  uniform float uTime;
+  varying vec3 vWorldPos;
+  varying vec2 vUv;
+
+  void main() {
+    float h = clamp((vWorldPos.y + 5.0) / 60.0, 0.0, 1.0);
+    float absX = abs(vWorldPos.x);
+
+    // Green mountain colors with atmospheric perspective
+    vec3 mountainBase = vec3(0.12, 0.28, 0.1);      // Dark forest green base
+    vec3 mountainMid = vec3(0.18, 0.38, 0.15);      // Mid green
+    vec3 mountainTop = vec3(0.25, 0.48, 0.22);      // Lighter green top
+    vec3 mountainHighlight = vec3(0.35, 0.55, 0.3); // Sunlit green
+    vec3 atmospheric = vec3(0.45, 0.6, 0.65);       // Atmospheric blue-green at distance
+
+    // Ridge variation for texture
+    float ridge = sin(vWorldPos.x * 0.08 + vWorldPos.z * 0.05) * 0.5
+                + cos(vWorldPos.x * 0.15 - vWorldPos.z * 0.1) * 0.3;
+    float ridge2 = sin(vWorldPos.x * 0.03 + vWorldPos.z * 0.02) * 0.8;
+    float terrain = ridge + ridge2;
+
+    // Base color by height
+    vec3 col = mix(mountainBase, mountainMid, h * 0.6);
+    col = mix(col, mountainTop, h);
+
+    // Add ridge highlights (sunlight on slopes)
+    float slopeHighlight = smoothstep(0.3, 0.7, terrain) * 0.4;
+    col = mix(col, mountainHighlight, slopeHighlight * (1.0 - h * 0.3));
+
+    // Atmospheric perspective - farther mountains are bluer/lighter
+    float dist = abs(vWorldPos.z);
+    float atmosphere = smoothstep(50.0, 200.0, dist);
+    col = mix(col, atmospheric, atmosphere * 0.6);
+
+    // Fog blend at far distance
+    float fogFactor = smoothstep(120.0, 220.0, dist);
+    col = mix(col, vec3(0.55, 0.7, 0.8), fogFactor);
+
+    gl_FragColor = vec4(col, 1.0);
+  }
+`;
+
+const CLOUD_VERTEX = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const CLOUD_FRAGMENT = /* glsl */ `
+  varying vec2 vUv;
+  uniform float uTime;
+  
+  // Simple noise for cloud shapes
+  float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+  }
+  
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+  }
+  
+  float fbm(vec2 p) {
+    float value = 0.0;
+    float amplitude = 0.5;
+    for (int i = 0; i < 5; i++) {
+      value += amplitude * noise(p);
+      p *= 2.0;
+      amplitude *= 0.5;
+    }
+    return value;
+  }
+
+  void main() {
+    vec2 uv = vUv;
+    
+    // Animated cloud movement
+    uv += vec2(uTime * 0.002, uTime * 0.001);
+    
+    // Multiple cloud layers
+    float clouds = fbm(uv * 3.0);
+    clouds += fbm(uv * 6.0 + vec2(uTime * 0.003, 0.0)) * 0.5;
+    clouds += fbm(uv * 12.0) * 0.25;
+    
+    // Shape clouds with soft edges
+    float cloudMask = smoothstep(0.35, 0.55, clouds);
+    
+    // Cloud colors - white to light grey with subtle shadows
+    vec3 cloudWhite = vec3(1.0, 0.98, 0.95);
+    vec3 cloudGrey = vec3(0.75, 0.75, 0.8);
+    vec3 cloudShadow = vec3(0.55, 0.55, 0.6);
+    
+    // Shadow on bottom of clouds
+    float shadow = smoothstep(0.4, 0.6, uv.y);
+    vec3 cloudColor = mix(cloudWhite, cloudGrey, shadow * 0.5);
+    cloudColor = mix(cloudColor, cloudShadow, shadow * 0.3);
+    
+    // Sun highlight on top of clouds
+    float sunHighlight = smoothstep(0.5, 0.3, uv.y) * 0.3;
+    cloudColor += vec3(1.0, 0.95, 0.85) * sunHighlight;
+    
+    float alpha = cloudMask * 0.9;
+    gl_FragColor = vec4(cloudColor, alpha);
   }
 `;
 
@@ -130,14 +294,17 @@ export default function SynthwaveEnvironment({
   const starsRef = useRef<THREE.InstancedMesh>(null);
   const gridMatRef = useRef<THREE.ShaderMaterial>(null);
 
-  const sunUniforms = useMemo(() => ({}), []);
-  const skyUniforms = useMemo(() => ({}), []);
+  const sunUniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
+  const skyUniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
   const gridUniforms = useMemo(
     () => ({
       uOffsetZ: { value: 0 },
+      uTime: { value: 0 },
     }),
     []
   );
+  const mountainUniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
+  const cloudUniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
 
   // Mountain ridge geometry flanking left and right sides of the highway
   const mountainGeo = useMemo(() => {
@@ -256,17 +423,37 @@ export default function SynthwaveEnvironment({
         gridMatRef.current.uniforms.uOffsetZ.value = 0;
       }
     }
+    // Update time uniforms
+    if (sunUniforms) sunUniforms.uTime.value += delta;
+    if (skyUniforms) skyUniforms.uTime.value += delta;
+    if (gridUniforms) gridUniforms.uTime.value += delta;
+    if (mountainUniforms) mountainUniforms.uTime.value += delta;
+    if (cloudUniforms) cloudUniforms.uTime.value += delta;
   });
 
   return (
     <>
-      <color attach="background" args={['#120024']} />
-      <fog attach="fog" args={['#120024', 32, 165]} />
+      {/* Realistic day sky background */}
+      <color attach="background" args={['#3a7bd5']} />
+      <fog attach="fog" args={['#7db9e8', 80, 300]} />
 
-      {/* Lighting */}
-      <ambientLight intensity={0.75} color="#c084fc" />
-      <directionalLight position={[12, 24, 15]} intensity={1.3} color="#00e5ff" />
-      <directionalLight position={[-14, 16, -40]} intensity={1.4} color="#ff2bd6" />
+      {/* Lighting - realistic daylight */}
+      <ambientLight intensity={0.6} color="#a8d0e6" />
+      <directionalLight position={[20, 40, 15]} intensity={2.5} color="#fff8e7" />
+      <directionalLight position={[-15, 25, -30]} intensity={1.2} color="#e8f4ff" />
+      <hemisphereLight groundColor="#5a7a5a" skyColor="#87ceeb" intensity={0.8} />
+
+      {/* Clouds layer - high up */}
+      <mesh position={[0, 45, robotZ - 180]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-3}>
+        <planeGeometry args={[600, 300]} />
+        <shaderMaterial
+          vertexShader={CLOUD_VERTEX}
+          fragmentShader={CLOUD_FRAGMENT}
+          uniforms={cloudUniforms}
+          transparent
+          depthWrite={false}
+        />
+      </mesh>
 
       {/* Gradient Sky Backdrop Plane following far behind horizon */}
       <mesh position={[0, 32, robotZ - 210]} renderOrder={-2}>
@@ -279,7 +466,7 @@ export default function SynthwaveEnvironment({
         />
       </mesh>
 
-      {/* Striped Retro Sun on the horizon */}
+      {/* Realistic Sun on the horizon */}
       <mesh position={[0, 19, robotZ - 195]} renderOrder={-1}>
         <planeGeometry args={[64, 64]} />
         <shaderMaterial
@@ -291,30 +478,7 @@ export default function SynthwaveEnvironment({
         />
       </mesh>
 
-      {/* Instanced Starfield */}
-      <instancedMesh
-        ref={starsRef}
-        args={[undefined, undefined, starCount]}
-        position={[0, 0, robotZ * 0.5]}
-      >
-        <octahedronGeometry args={[1, 0]} />
-        <meshBasicMaterial color="#ffe6ff" />
-      </instancedMesh>
-
-      {/* Quality-scaled ambient synthwave dust motes */}
-      {dustCount > 0 && (
-        <points geometry={dustGeo}>
-          <pointsMaterial
-            color="#00e5ff"
-            size={0.14}
-            transparent
-            opacity={0.55}
-            depthWrite={false}
-          />
-        </points>
-      )}
-
-      {/* Infinite Neon Grid Floor + Road */}
+      {/* Realistic Road Surface */}
       <mesh position={[0, 0, -110]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[280, 360, 1, 1]} />
         <shaderMaterial
@@ -325,53 +489,44 @@ export default function SynthwaveEnvironment({
         />
       </mesh>
 
-      {/* Instanced Center Road Dashes */}
+      {/* Green Mountains with atmospheric perspective */}
+      <mesh position={[0, 0, -115]} geometry={mountainGeo} renderOrder={0}>
+        <shaderMaterial
+          vertexShader={MOUNTAIN_VERTEX}
+          fragmentShader={MOUNTAIN_FRAGMENT}
+          uniforms={mountainUniforms}
+        />
+      </mesh>
+
+      {/* Instanced Center Road Dashes - yellow lines */}
       <instancedMesh ref={centerDashesRef} args={[undefined, undefined, dashCount]}>
-        <boxGeometry args={[0.24, 0.04, 2.2]} />
-        <meshBasicMaterial color="#ffd166" />
+        <boxGeometry args={[0.2, 0.04, 2.5]} />
+        <meshBasicMaterial color="#e8d04a" transparent opacity={0.9} />
       </instancedMesh>
 
-      {/* Silhouette Mountains (solid dark + magenta wireframe) */}
-      <group position={[0, 0, -115]}>
-        <mesh geometry={mountainGeo}>
-          <meshBasicMaterial color="#090016" />
-        </mesh>
-        <mesh geometry={mountainGeo} position={[0, 0.05, 0]}>
-          <meshBasicMaterial color="#ff2bd6" wireframe transparent opacity={0.48} />
-        </mesh>
-      </group>
-
-      {/* Instanced Glowing Roadside Pylons */}
+      {/* Road edge markers - subtle white posts */}
       <instancedMesh ref={pylonsRef} args={[undefined, undefined, pylonCount]}>
-        <boxGeometry args={[0.22, 3.6, 0.22]} />
-        <meshStandardMaterial
-          color="#1f003d"
-          emissive="#00e5ff"
-          emissiveIntensity={1.6}
-        />
+        <cylinderGeometry args={[0.12, 0.1, 1.2, 8]} />
+        <meshStandardMaterial color="#e8e8e0" roughness={0.8} metalness={0.1} />
       </instancedMesh>
 
-      {/* Instanced Cyber Palm Silhouettes */}
+      {/* Trees along the road - green */}
       <instancedMesh ref={palmsRef} args={[undefined, undefined, palmCount]}>
-        <coneGeometry args={[1.65, 6.4, 5]} />
-        <meshStandardMaterial
-          color="#0a0016"
-          emissive="#ff2bd6"
-          emissiveIntensity={0.35}
-          wireframe={quality === 'high'}
-        />
+        <coneGeometry args={[1.2, 5.5, 6]} />
+        <meshStandardMaterial color="#2d5a2d" roughness={0.9} metalness={0.0} />
       </instancedMesh>
 
-      {/* Subtle Bloom (disabled on Low quality or Reduce Motion) */}
-      {quality !== 'low' && !reduceMotion && (
-        <EffectComposer multisampling={0}>
-          <Bloom
-            mipmapBlur
-            luminanceThreshold={0.48}
-            luminanceSmoothing={0.25}
-            intensity={quality === 'high' ? 0.65 : 0.35}
+      {/* Subtle atmospheric dust particles */}
+      {dustCount > 0 && (
+        <points geometry={dustGeo}>
+          <pointsMaterial
+            color="#fff8e7"
+            size={0.08}
+            transparent
+            opacity={0.3}
+            depthWrite={false}
           />
-        </EffectComposer>
+        </points>
       )}
     </>
   );

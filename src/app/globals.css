@@ -188,3 +188,284 @@ section {
     padding: 3rem 1.5rem !important;
   }
 }
+
+/* ===== REALISTIC PHOTOGRAPHIC SKY BACKGROUND ===== */
+:root {
+  /* Main sky background - realistic photograph of deep blue sky with white/grey clouds */
+  --sky-photo: url("/images/sky-reference.jpg");
+  --sky-fallback: linear-gradient(180deg, 
+    #1e3a5f 0%,
+    #2a4a7a 10%,
+    #3b5d9e 20%,
+    #4a6fa5 30%,
+    #5b7fb8 40%,
+    #6c90cb 50%,
+    #7da2dd 60%,
+    #8db4e0 70%,
+    #9ec5e3 80%,
+    #afd7e6 90%,
+    #c0e9e9 100%
+  );
+
+  /* Sun glow overlay - warm sunlight breaking through clouds */
+  --sun-glow: radial-gradient(ellipse at 70% 25%,
+    rgba(255, 245, 210, 0.45) 0%,
+    rgba(255, 230, 180, 0.3) 20%,
+    rgba(255, 215, 150, 0.15) 40%,
+    rgba(255, 200, 120, 0.05) 60%,
+    transparent 80%
+  );
+
+  /* Mountain layer - green mountains with atmospheric perspective */
+  --mountains-layer: linear-gradient(180deg,
+    transparent 0%,
+    transparent 45%,
+    rgba(45, 85, 45, 0.9) 55%,
+    rgba(35, 75, 35, 0.95) 65%,
+    rgba(25, 65, 25, 1) 75%,
+    rgba(20, 55, 20, 1) 85%,
+    rgba(15, 45, 15, 1) 100%
+  );
+
+  /* Road layer - winding road with sun highlights */
+  --road-layer: linear-gradient(180deg,
+    transparent 0%,
+    transparent 65%,
+    rgba(60, 50, 35, 0.3) 70%,
+    rgba(50, 40, 30, 0.5) 78%,
+    rgba(40, 35, 25, 0.7) 85%,
+    rgba(35, 30, 22, 0.9) 92%,
+    rgba(30, 25, 20, 1) 100%
+  );
+
+  /* Sun rays breaking through clouds */
+  --sun-rays: repeating-linear-gradient(
+    180deg,
+    rgba(255, 248, 230, 0.08) 0px,
+    rgba(255, 248, 230, 0.08) 3px,
+    transparent 3px,
+    transparent 15px
+  );
+
+  /* Cloud shadow overlay for depth */
+  --cloud-shadows: radial-gradient(ellipse at 30% 70%,
+    rgba(100, 100, 110, 0.15) 0%,
+    transparent 50%
+  ),
+  radial-gradient(ellipse at 70% 80%,
+    rgba(90, 90, 100, 0.12) 0%,
+    transparent 45%
+  );
+}
+
+.sky-background {
+  position: fixed;
+  inset: 0;
+  background: var(--sky-fallback);
+  background-image: var(--sky-photo);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  z-index: -10;
+  pointer-events: none;
+  opacity: 1;
+}
+
+/* Sun glow overlay - warm sunlight breaking through clouds */
+.sky-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sun-glow);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Mountain layer - green mountains with atmospheric perspective */
+.sky-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mountains-layer);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* Road and sun rays overlay */
+.road-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--road-layer);
+  background-image: var(--sun-rays);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  z-index: -8;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+
+/* Cloud shadows for depth */
+.cloud-shadows {
+  position: fixed;
+  inset: 0;
+  background: var(--cloud-shadows);
+  z-index: -9;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* Reduced motion: disable fixed attachment */
+@media (prefers-reduced-motion: reduce) {
+  .sky-background,
+  .road-overlay {
+    background-attachment: scroll;
+  }
+  .sky-particle {
+    animation: none !important;
+    opacity: 0.3;
+  }
+}
+
+/* ===== PARTICLES ===== */
+.sky-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -5;
+  overflow: hidden;
+}
+
+.sky-particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: particleFloat linear infinite;
+  image-rendering: pixelated;
+  will-change: transform, opacity;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) translateX(0) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--particle-opacity, 0.5);
+    transform: translateY(85vh) translateX(var(--drift, 0)) rotate(60deg) scale(1);
+  }
+  85% {
+    opacity: var(--particle-opacity, 0.5);
+    transform: translateY(15vh) translateX(calc(var(--drift, 0) * 1.5)) rotate(300deg) scale(1);
+  }
+  100% {
+    transform: translateY(-5vh) translateX(calc(var(--drift, 0) * 2)) rotate(360deg) scale(0);
+    opacity: 0;
+  }
+}
+
+/* ===== CURSOR GLOW ===== */
+.cursor-glow {
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 245, 220, 0.18) 0%, rgba(255, 230, 180, 0.1) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.4s ease, width 0.3s ease, height 0.3s ease;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.cursor-glow.active {
+  opacity: 1;
+}
+
+/* Cursor glow expands on click */
+.cursor-glow.clicking {
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(255, 245, 220, 0.35) 0%, rgba(255, 220, 160, 0.18) 40%, transparent 70%);
+}
+
+.sky-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -9;
+  overflow: hidden;
+}
+
+.sky-particle {
+  position: absolute;
+  border-radius: 0;
+  animation: particleFloat linear infinite;
+  image-rendering: pixelated;
+  opacity: 0.5;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.5;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-100px) translateX(var(--drift)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 163, 204, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+.cursor-glow.active {
+  opacity: 1;
+}
+
+/* Ensure main content sits above background */
+#__next,
+.main-content,
+[role="main"] {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+/* Optional: Glassmorphism utility for cards/panels on sky bg */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(58, 168, 216, 0.3);
+  box-shadow:
+    0 4px 20px rgba(58, 168, 216, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.glass-panel-dark {
+  background: rgba(10, 10, 20, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}

@@ -137,117 +137,215 @@ function ProceduralRobot({
     <group ref={rootRef}>
       {/* Torso Group */}
       <group ref={torsoRef} position={[0, 1.32, 0]}>
-        {/* Main Armored Chest */}
+        {/* Main Armored Chest - Light grey with subtle rust */}
         <mesh position={[0, 0, 0]}>
           <boxGeometry args={[0.72, 0.82, 0.46]} />
-          <meshStandardMaterial color="#1b0736" metalness={0.75} roughness={0.25} />
+          <meshStandardMaterial
+            color="#a8a8ac"
+            metalness={0.75}
+            roughness={0.4}
+          />
         </mesh>
 
-        {/* Glowing Chest Core (front) */}
+        {/* Chest Core (front) - Faint amber glow */}
         <mesh ref={coreRef} position={[0, 0.08, -0.25]}>
           <octahedronGeometry args={[0.16, 0]} />
-          <meshStandardMaterial color="#ff2bd6" emissive="#ff2bd6" emissiveIntensity={1.8} />
+          <meshStandardMaterial
+            color="#5d4a2a"
+            emissive="#a0522d"
+            emissiveIntensity={1.0}
+            metalness={0.7}
+            roughness={0.3}
+          />
         </mesh>
 
-        {/* Jetpack / Rear Thruster Core (visible from behind-robot camera) */}
+        {/* Jetpack / Rear Thruster Core */}
         <mesh position={[0, 0.06, 0.27]}>
           <boxGeometry args={[0.44, 0.52, 0.16]} />
-          <meshStandardMaterial color="#110022" metalness={0.8} roughness={0.2} />
+          <meshStandardMaterial
+            color="#9a9a9e"
+            metalness={0.8}
+            roughness={0.35}
+          />
         </mesh>
         <mesh position={[-0.12, -0.05, 0.36]}>
           <cylinderGeometry args={[0.07, 0.09, 0.18, 12]} />
-          <meshStandardMaterial color="#00e5ff" emissive="#00e5ff" emissiveIntensity={1.9} />
+          <meshStandardMaterial
+            color="#8a8a8e"
+            emissive="#8b5a2a"
+            emissiveIntensity={0.6}
+            metalness={0.8}
+            roughness={0.4}
+          />
         </mesh>
         <mesh position={[0.12, -0.05, 0.36]}>
           <cylinderGeometry args={[0.07, 0.09, 0.18, 12]} />
-          <meshStandardMaterial color="#00e5ff" emissive="#00e5ff" emissiveIntensity={1.9} />
+          <meshStandardMaterial
+            color="#8a8a8e"
+            emissive="#8b5a2a"
+            emissiveIntensity={0.6}
+            metalness={0.8}
+            roughness={0.4}
+          />
         </mesh>
 
-        {/* Shoulder Pauldrons */}
+        {/* Shoulder Pauldrons - Light steel with rust edges */}
         <mesh position={[-0.46, 0.3, 0]}>
           <boxGeometry args={[0.24, 0.22, 0.42]} />
-          <meshStandardMaterial color="#2a0a4f" emissive="#ff2bd6" emissiveIntensity={0.35} />
+          <meshStandardMaterial
+            color="#a0a0a4"
+            metalness={0.75}
+            roughness={0.45}
+          />
         </mesh>
         <mesh position={[0.46, 0.3, 0]}>
           <boxGeometry args={[0.24, 0.22, 0.42]} />
-          <meshStandardMaterial color="#2a0a4f" emissive="#ff2bd6" emissiveIntensity={0.35} />
+          <meshStandardMaterial
+            color="#a0a0a4"
+            metalness={0.75}
+            roughness={0.45}
+          />
         </mesh>
 
-        {/* Head */}
+        {/* Head - Light gunmetal grey with weathered plating */}
         <group ref={headRef} position={[0, 0.68, 0]}>
           <mesh>
             <boxGeometry args={[0.46, 0.4, 0.42]} />
-            <meshStandardMaterial color="#220944" metalness={0.7} roughness={0.25} />
+            <meshStandardMaterial
+              color="#b0b0b4"
+              metalness={0.75}
+              roughness={0.4}
+            />
           </mesh>
-          {/* Glowing Cyan Visor */}
+          {/* Visor - Dim amber/orange */}
           <mesh position={[0, 0.03, -0.22]}>
             <boxGeometry args={[0.38, 0.13, 0.04]} />
-            <meshStandardMaterial color="#00e5ff" emissive="#00e5ff" emissiveIntensity={2.0} />
+            <meshStandardMaterial
+              color="#5a4520"
+              emissive="#cc6600"
+              emissiveIntensity={1.3}
+              metalness={0.5}
+              roughness={0.2}
+            />
           </mesh>
-          {/* Rear Helmet Strip */}
+          {/* Rear Helmet Strip - Rusty metal */}
           <mesh position={[0, 0.04, 0.22]}>
             <boxGeometry args={[0.3, 0.07, 0.03]} />
-            <meshStandardMaterial color="#ff2bd6" emissive="#ff2bd6" emissiveIntensity={1.4} />
+            <meshStandardMaterial
+              color="#5a3a1a"
+              emissive="#8b4513"
+              emissiveIntensity={0.5}
+              metalness={0.7}
+              roughness={0.4}
+            />
           </mesh>
-          {/* Antenna */}
+          {/* Antenna - Light weathered metal */}
           <mesh position={[0.16, 0.3, 0]}>
             <cylinderGeometry args={[0.02, 0.02, 0.22, 8]} />
-            <meshStandardMaterial color="#00e5ff" emissive="#00e5ff" emissiveIntensity={1.4} />
+            <meshStandardMaterial
+              color="#9a9a9d"
+              metalness={0.85}
+              roughness={0.35}
+            />
           </mesh>
         </group>
 
-        {/* Left Arm */}
+        {/* Left Arm - Light aged iron texture with darker joints */}
         <group ref={leftArmRef} position={[-0.48, 0.2, 0]}>
           <mesh position={[0, -0.28, 0]}>
             <boxGeometry args={[0.18, 0.56, 0.2]} />
-            <meshStandardMaterial color="#180530" metalness={0.7} roughness={0.3} />
+            <meshStandardMaterial
+              color="#a8a8ab"
+              metalness={0.75}
+              roughness={0.5}
+            />
           </mesh>
           <mesh position={[0, -0.58, 0]}>
             <boxGeometry args={[0.16, 0.14, 0.18]} />
-            <meshStandardMaterial color="#00e5ff" emissive="#00e5ff" emissiveIntensity={1.2} />
+            <meshStandardMaterial
+              color="#5a3a1a"
+              emissive="#8b4a1a"
+              emissiveIntensity={0.4}
+              metalness={0.7}
+              roughness={0.45}
+            />
           </mesh>
         </group>
 
-        {/* Right Arm */}
+        {/* Right Arm - Light aged iron texture with darker joints */}
         <group ref={rightArmRef} position={[0.48, 0.2, 0]}>
           <mesh position={[0, -0.28, 0]}>
             <boxGeometry args={[0.18, 0.56, 0.2]} />
-            <meshStandardMaterial color="#180530" metalness={0.7} roughness={0.3} />
+            <meshStandardMaterial
+              color="#a8a8ab"
+              metalness={0.75}
+              roughness={0.5}
+            />
           </mesh>
           <mesh position={[0, -0.58, 0]}>
             <boxGeometry args={[0.16, 0.14, 0.18]} />
-            <meshStandardMaterial color="#00e5ff" emissive="#00e5ff" emissiveIntensity={1.2} />
+            <meshStandardMaterial
+              color="#5a3a1a"
+              emissive="#8b4a1a"
+              emissiveIntensity={0.4}
+              metalness={0.7}
+              roughness={0.45}
+            />
           </mesh>
         </group>
       </group>
 
-      {/* Waist */}
+      {/* Waist - Light charcoal metal */}
       <mesh position={[0, 0.85, 0]}>
         <boxGeometry args={[0.52, 0.16, 0.36]} />
-        <meshStandardMaterial color="#120024" emissive="#ff2bd6" emissiveIntensity={0.4} />
+        <meshStandardMaterial
+          color="#9a9a9d"
+          metalness={0.8}
+          roughness={0.45}
+        />
       </mesh>
 
-      {/* Left Leg */}
+      {/* Left Leg - Light grey with scratches and rust patches at joints */}
       <group ref={leftLegRef} position={[-0.19, 0.78, 0]}>
         <mesh position={[0, -0.34, 0]}>
           <boxGeometry args={[0.22, 0.64, 0.24]} />
-          <meshStandardMaterial color="#1b0736" metalness={0.7} roughness={0.3} />
+          <meshStandardMaterial
+            color="#a0a0a3"
+            metalness={0.75}
+            roughness={0.45}
+          />
         </mesh>
         <mesh position={[0, -0.7, -0.05]}>
           <boxGeometry args={[0.24, 0.16, 0.34]} />
-          <meshStandardMaterial color="#ff2bd6" emissive="#ff2bd6" emissiveIntensity={0.9} />
+          <meshStandardMaterial
+            color="#5a3a1a"
+            emissive="#8b4a1a"
+            emissiveIntensity={0.3}
+            metalness={0.7}
+            roughness={0.45}
+          />
         </mesh>
       </group>
 
-      {/* Right Leg */}
+      {/* Right Leg - Light grey with scratches and rust patches at joints */}
       <group ref={rightLegRef} position={[0.19, 0.78, 0]}>
         <mesh position={[0, -0.34, 0]}>
           <boxGeometry args={[0.22, 0.64, 0.24]} />
-          <meshStandardMaterial color="#1b0736" metalness={0.7} roughness={0.3} />
+          <meshStandardMaterial
+            color="#a0a0a3"
+            metalness={0.75}
+            roughness={0.45}
+          />
         </mesh>
         <mesh position={[0, -0.7, -0.05]}>
           <boxGeometry args={[0.24, 0.16, 0.34]} />
-          <meshStandardMaterial color="#ff2bd6" emissive="#ff2bd6" emissiveIntensity={0.9} />
+          <meshStandardMaterial
+            color="#5a3a1a"
+            emissive="#8b4a1a"
+            emissiveIntensity={0.3}
+            metalness={0.7}
+            roughness={0.45}
+          />
         </mesh>
       </group>
     </group>
@@ -262,10 +360,10 @@ export default function RobotAvatar({
 }: RobotAvatarProps) {
   return (
     <group position={position}>
-      {/* Ground neon shadow ring */}
+      {/* Ground shadow ring - subtle light ring */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]}>
         <ringGeometry args={[0.52, 0.78, 24]} />
-        <meshBasicMaterial color="#00e5ff" transparent opacity={0.65} />
+        <meshBasicMaterial color="#888888" transparent opacity={0.25} />
       </mesh>
 
       {hasCustomGlb ? (
