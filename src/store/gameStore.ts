@@ -93,6 +93,15 @@ interface GameState {
   crtOverlay: boolean;
   isTabHidden: boolean;
 
+  // Live India Time & Weather Telemetry
+  hudCity: string;
+  hudTimeIst: string;
+  hudWeatherLabel: string;
+  nightGlowFactor: number;
+  liveWindStrength: number;
+  liveWindDir: [number, number];
+  rainIntensity: number;
+
   // Actions
   setLoadProgress: (progress: number) => void;
   setSceneReady: (ready: boolean) => void;
@@ -126,6 +135,15 @@ interface GameState {
   setCrtOverlay: (crt: boolean) => void;
   setTabHidden: (hidden: boolean) => void;
   initDevicePreferences: () => void;
+  setAtmosphereHud: (data: {
+    hudCity: string;
+    hudTimeIst: string;
+    hudWeatherLabel: string;
+    nightGlowFactor: number;
+    liveWindStrength: number;
+    liveWindDir: [number, number];
+    rainIntensity: number;
+  }) => void;
 }
 
 export const useGameStore = create<GameState>((set, get) => ({
@@ -151,6 +169,14 @@ export const useGameStore = create<GameState>((set, get) => ({
   reduceMotion: false,
   crtOverlay: true,
   isTabHidden: false,
+
+  hudCity: 'MUMBAI',
+  hudTimeIst: '--:--',
+  hudWeatherLabel: 'CLEAR',
+  nightGlowFactor: 0.25,
+  liveWindStrength: 1.0,
+  liveWindDir: [0.78, 0.62],
+  rainIntensity: 0,
 
   setLoadProgress: (loadProgress) => set({ loadProgress }),
   setSceneReady: (isSceneReady) => set({ isSceneReady }),
@@ -311,6 +337,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     }),
   setCrtOverlay: (crtOverlay) => set({ crtOverlay }),
   setTabHidden: (isTabHidden) => set({ isTabHidden }),
+  setAtmosphereHud: (data) => set(data),
 
   initDevicePreferences: () => {
     const quality = detectDefaultQuality();

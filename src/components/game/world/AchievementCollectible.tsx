@@ -68,8 +68,9 @@ export default function AchievementCollectible({
     openModal({ type: 'achievement', id: achievement.id });
   };
 
+  const nightGlowFactor = useGameStore((s) => s.nightGlowFactor);
   const primaryColor = isCollected ? '#00e5ff' : isIeee ? '#ffd166' : '#ff2bd6';
-  const glowIntensity = hovered ? 2.4 : isNear ? 1.9 : 1.25;
+  const glowIntensity = (hovered ? 2.4 : isNear ? 1.9 : 1.25) + nightGlowFactor * 0.9;
 
   return (
     <group

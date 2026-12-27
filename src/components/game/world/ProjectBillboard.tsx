@@ -151,7 +151,8 @@ export default function ProjectBillboard({
 
   useFrame((state) => {
     if (frameMatRef.current) {
-      const targetIntensity = hovered ? 2.4 : isNear ? 1.85 : 1.05;
+      const nightBoost = useGameStore.getState().nightGlowFactor * 0.85;
+      const targetIntensity = (hovered ? 2.4 : isNear ? 1.85 : 1.05) + nightBoost;
       frameMatRef.current.emissiveIntensity = THREE.MathUtils.lerp(
         frameMatRef.current.emissiveIntensity,
         targetIntensity,

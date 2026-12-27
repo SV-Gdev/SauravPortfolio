@@ -17,6 +17,11 @@ class ArcadeSoundEngine {
   private loopPlaying = false;
   private stepIndex = 0;
 
+  // Ambient rain noise generator state
+  private rainSource: AudioBufferSourceNode | null = null;
+  private rainGain: GainNode | null = null;
+  private rainLevel = 0;
+
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
     if (!this.ctx) {
@@ -281,6 +286,66 @@ class ArcadeSoundEngine {
     if (this.loopTimer !== null) {
       window.clearInterval(this.loopTimer);
       this.loopTimer = null;
+    }
+    this.setRainIntensity(0);
+  }
+
+  public setRainIntensity(intensity: number) {
+    this.rainLevel = Math.max(0, Math.min(1, intensity));
+    if (typeof window === 'undefined') return;
+
+    if (!this.enabled || !this.unlocked || this.rainLevel <= 0.02) {
+      if (this.rainGain && this.ctx) {
+        this.rainGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.25);
+      }
+      return;
+    }
+
+    const ctx = this.ensureContext();
+    if (!ctx || !this.masterGain) return;
+
+    if (!this.rainSource) {
+      try {
+        const bufferSize = ctx.sampleRate * 2;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
+          b6 = white * 0.115926;
+        }
+
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1150, ctx.currentTime);
+        filter.Q.setValueAtTime(0.6, ctx.currentTime);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0, ctx.currentTime);
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+        source.start();
+
+        this.rainSource = source;
+        this.rainGain = gain;
+      } catch {}
+    }
+
+    if (this.rainGain) {
+      this.rainGain.gain.setTargetAtTime(this.rainLevel * 0.24, ctx.currentTime, 0.35);
     }
   }
 }

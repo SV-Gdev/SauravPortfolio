@@ -2,9 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { EffectComposer, Bloom } from '@react-three/postprocessing';
 import * as THREE from 'three';
 import { achievements, projects, ROAD_END_Z } from '@/data/portfolio';
 import { ROAD_STOPS, useGameStore } from '@/store/gameStore';
+import { QUALITY_PRESETS } from './env/environmentConfig';
 import SynthwaveEnvironment from './SynthwaveEnvironment';
 import RobotAvatar from './RobotAvatar';
 import ProjectBillboard from './ProjectBillboard';
@@ -31,7 +33,8 @@ function SceneController({ hasCustomGlb, lookOffsetRef }: SceneControllerProps) 
     arriveAtStop,
   } = useGameStore();
 
-  const { camera, invalidate } = useThree();
+  const { camera, gl, invalidate } = useThree();
+  const perfRef = useRef({ frames: 0, lastTime: performance.now(), fps: 60 });
 
   // Gentle spline along highway from Z=0 to ROAD_END_Z
   const roadSpline = useMemo(() => {
@@ -58,6 +61,26 @@ function SceneController({ hasCustomGlb, lookOffsetRef }: SceneControllerProps) 
 
   useFrame((state, delta) => {
     const safeDelta = Math.min(delta, 0.05);
+
+    // Lightweight FPS & draw-call telemetry for runtime verification
+    perfRef.current.frames += 1;
+    const now = performance.now();
+    const elapsed = now - perfRef.current.lastTime;
+    if (elapsed >= 500) {
+      perfRef.current.fps = Math.round((perfRef.current.frames * 1000) / elapsed);
+      perfRef.current.frames = 0;
+      perfRef.current.lastTime = now;
+      if (typeof window !== 'undefined') {
+        (window as unknown as Record<string, unknown>).__PORTFOLIO_PERF__ = {
+          fps: perfRef.current.fps,
+          drawCalls: gl.info.render.calls,
+          triangles: gl.info.render.triangles,
+          geometries: gl.info.memory.geometries,
+          textures: gl.info.memory.textures,
+          quality,
+        };
+      }
+    }
 
     // Advance robot along auto-run spline when playing & running & no modal open
     if (screen === 'playing' && isRunning && !activeModal) {
@@ -176,7 +199,8 @@ export default function SynthwaveCanvas() {
     ? 'demand'
     : 'always';
 
-  const maxDpr = isMobile ? 1.5 : quality === 'low' ? 1.25 : 2;
+  const preset = QUALITY_PRESETS[quality];
+  const maxDpr = isMobile ? Math.min(1.5, preset.maxDpr) : preset.maxDpr;
 
   return (
     <div
@@ -205,11 +229,27 @@ export default function SynthwaveCanvas() {
       <Canvas
         dpr={[1, maxDpr]}
         frameloop={frameloop}
-        camera={{ position: [3.1, 2.15, 5.1], fov: 55, near: 0.1, far: 300 }}
-        gl={{ antialias: quality !== 'low', powerPreference: 'high-performance' }}
+        shadows={preset.shadowsEnabled}
+        camera={{ position: [3.1, 2.15, 5.1], fov: 55, near: 0.1, far: 420 }}
+        gl={{
+          antialias: quality !== 'low',
+          powerPreference: 'high-performance',
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.02,
+        }}
         onCreated={() => setSceneReady(true)}
       >
         <SceneController hasCustomGlb={hasCustomGlb} lookOffsetRef={lookOffsetRef} />
+        {quality !== 'low' && (
+          <EffectComposer multisampling={0}>
+            <Bloom
+              mipmapBlur
+              luminanceThreshold={1.04}
+              luminanceSmoothing={0.3}
+              intensity={0.36}
+            />
+          </EffectComposer>
+        )}
       </Canvas>
     </div>
   );

@@ -5,6 +5,9 @@ export default function Footer() {
       <p className="mt-2 text-[0.85rem]">
         Built with passion for game development • Unity • Unreal Engine
       </p>
+      <p className="mt-2 text-[0.75rem] opacity-75">
+        3D Credits: RobotExpressive by Tomás Laulhé (Quaternius) &amp; Don McCurdy (CC0) • PBR Textures by Poly Haven (CC0) • Moon Maps: NASA SVS / LRO CGI Moon Kit
+      </p>
     </footer>
   );
 }

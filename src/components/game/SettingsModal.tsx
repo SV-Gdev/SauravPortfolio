@@ -38,9 +38,9 @@ export default function SettingsModal() {
   }, [closeSettings]);
 
   const qualities: { value: GraphicsQuality; label: string; desc: string }[] = [
-    { value: 'low', label: 'LOW', desc: 'No bloom, light grid' },
-    { value: 'medium', label: 'MEDIUM', desc: 'Balanced particles' },
-    { value: 'high', label: 'HIGH', desc: 'Full bloom & detail' },
+    { value: 'low', label: 'LOW', desc: 'Reduced density, no shadows, light parallax' },
+    { value: 'medium', label: 'MEDIUM', desc: 'Balanced foliage, 1K shadows' },
+    { value: 'high', label: 'HIGH', desc: 'Full jungle density, 2K soft shadows' },
   ];
 
   return (
@@ -291,6 +291,22 @@ export default function SettingsModal() {
                     </span>
                   ))}
                 </div>
+              </div>
+
+              <div className="border border-white/15 bg-[#120024]/90 p-3.5 text-[11px] font-mono text-white/75 space-y-1">
+                <div className="text-[#ffd166] font-bold">3D ASSET CREDITS</div>
+                <p>
+                  Robot Base Rig: &ldquo;RobotExpressive&rdquo; by Tomás Laulhé (Quaternius),
+                  modified by Don McCurdy (CC0 1.0 Public Domain).
+                </p>
+                <p>
+                  PBR Surface Textures (Metal, Rubber, Bark, Rock, Mud, Asphalt, Grass):
+                  Poly Haven (CC0 1.0).
+                </p>
+                <p>
+                  Moon Color &amp; Elevation Maps: NASA&apos;s Scientific Visualization Studio /
+                  Ernie Wright (LRO LROC &amp; LOLA CGI Moon Kit).
+                </p>
               </div>
             </div>
           )}

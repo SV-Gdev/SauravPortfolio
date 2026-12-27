@@ -20,6 +20,7 @@ export default function GameShell() {
     soundEnabled,
     audioUnlocked,
     activeModal,
+    rainIntensity,
     initDevicePreferences,
     setTabHidden,
   } = useGameStore();
@@ -59,6 +60,15 @@ export default function GameShell() {
       arcadeAudio.startMusic();
     }
   }, [screen, soundEnabled, audioUnlocked, activeModal]);
+
+  // Sync procedural rain audio with live weather
+  useEffect(() => {
+    if (!soundEnabled || !audioUnlocked || screen === 'paused' || screen === 'quit-goodbye') {
+      arcadeAudio.setRainIntensity(0);
+      return;
+    }
+    arcadeAudio.setRainIntensity(rainIntensity);
+  }, [rainIntensity, soundEnabled, audioUnlocked, screen]);
 
   return (
     <div

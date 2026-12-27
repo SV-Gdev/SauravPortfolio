@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Pause, Play, SkipForward, Trophy, Mail, RotateCcw, Home } from 'lucide-react';
+import { Pause, Play, SkipForward, Trophy, Mail, RotateCcw, Home, Sparkles } from 'lucide-react';
 import { ROAD_STOPS, useGameStore } from '@/store/gameStore';
 import { projects, ROAD_END_Z } from '@/data/portfolio';
 import { arcadeAudio } from '@/lib/audio';
@@ -16,12 +16,17 @@ export default function PlayHUD() {
     collectedAchievements,
     activeModal,
     hasReachedEnd,
+    quality,
+    hudCity,
+    hudTimeIst,
+    hudWeatherLabel,
     pauseGame,
     continueRunning,
     jumpToStop,
     openModal,
     replayRun,
     returnToMenu,
+    setQuality,
   } = useGameStore();
 
   useEffect(() => {
@@ -76,20 +81,43 @@ export default function PlayHUD() {
               {collectedAchievements.length}/3
             </span>
           </div>
+
+          <div
+            className="border border-[#00e5ff]/55 bg-[#120024]/85 backdrop-blur-md px-3 py-2 font-mono text-[11px] sm:text-xs text-[#00e5ff] tracking-wide"
+            aria-label="Local India time and live weather"
+          >
+            {hudCity} {'//'} {hudTimeIst} IST {'//'}{' '}
+            <span className="text-[#ffd166] font-bold">{hudWeatherLabel}</span>
+          </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            arcadeAudio.playClick();
-            pauseGame();
-          }}
-          aria-label="Pause game (Escape)"
-          className="arcade-focus min-h-[44px] min-w-[44px] px-4 py-2 border-2 border-[#00e5ff] bg-[#120024]/88 text-[#00e5ff] font-arcade text-[10px] sm:text-xs flex items-center gap-2 hover:bg-[#00e5ff]/20 cursor-pointer"
-        >
-          <Pause className="w-4 h-4" aria-hidden="true" />
-          <span className="hidden sm:inline">PAUSE</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              arcadeAudio.playClick();
+              setQuality(quality === 'low' ? 'high' : 'low');
+            }}
+            aria-label={`Toggle graphics quality (current ${quality.toUpperCase()})`}
+            className="arcade-focus min-h-[44px] px-3 py-2 border border-[#ffd166]/70 bg-[#120024]/88 text-[#ffd166] font-mono text-[11px] font-bold flex items-center gap-1.5 hover:bg-[#ffd166]/15 cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{quality === 'low' ? 'GFX: LOW' : 'GFX: HIGH'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              arcadeAudio.playClick();
+              pauseGame();
+            }}
+            aria-label="Pause game (Escape)"
+            className="arcade-focus min-h-[44px] min-w-[44px] px-4 py-2 border-2 border-[#00e5ff] bg-[#120024]/88 text-[#00e5ff] font-arcade text-[10px] sm:text-xs flex items-center gap-2 hover:bg-[#00e5ff]/20 cursor-pointer"
+          >
+            <Pause className="w-4 h-4" aria-hidden="true" />
+            <span className="hidden sm:inline">PAUSE</span>
+          </button>
+        </div>
       </div>
 
       {/* Bottom Checkpoint Controls & Action Prompt */}

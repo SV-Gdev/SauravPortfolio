@@ -47,7 +47,10 @@ export default function ContactGate({ reduceMotion }: { reduceMotion: boolean })
     openModal({ type: 'contact' });
   };
 
+  const nightGlowFactor = useGameStore((s) => s.nightGlowFactor);
   const portalColor = hovered ? '#ffd166' : '#00e5ff';
+  const pillarGlow = 0.85 + nightGlowFactor * 0.75;
+  const beamGlow = 1.2 + nightGlowFactor * 0.85;
 
   return (
     <group
@@ -59,17 +62,17 @@ export default function ContactGate({ reduceMotion }: { reduceMotion: boolean })
       {/* Left & Right Gate Pillars */}
       <mesh position={[-4.2, 2.8, 0]}>
         <boxGeometry args={[0.7, 5.6, 0.7]} />
-        <meshStandardMaterial color="#180036" emissive="#ff2bd6" emissiveIntensity={0.85} />
+        <meshStandardMaterial color="#180036" emissive="#ff2bd6" emissiveIntensity={pillarGlow} />
       </mesh>
       <mesh position={[4.2, 2.8, 0]}>
         <boxGeometry args={[0.7, 5.6, 0.7]} />
-        <meshStandardMaterial color="#180036" emissive="#ff2bd6" emissiveIntensity={0.85} />
+        <meshStandardMaterial color="#180036" emissive="#ff2bd6" emissiveIntensity={pillarGlow} />
       </mesh>
 
       {/* Top Crossbeam */}
       <mesh position={[0, 5.7, 0]}>
         <boxGeometry args={[9.2, 0.75, 0.8]} />
-        <meshStandardMaterial color="#120024" emissive={portalColor} emissiveIntensity={1.2} />
+        <meshStandardMaterial color="#120024" emissive={portalColor} emissiveIntensity={beamGlow} />
       </mesh>
 
       {/* Swirling Portal Ring & Translucent Energy Field */}
